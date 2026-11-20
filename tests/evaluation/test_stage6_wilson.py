@@ -39,7 +39,12 @@ def test_zero_successes_computed_normally_and_stays_within_unit_interval():
 def test_all_successes_computed_normally_and_stays_within_unit_interval():
     result = wilson_score_interval(10, 10)
     assert result.point_estimate == 1.0
-    assert result.ci_high == 1.0
+    # Matematicamente center+margin = 1.0 exatamente (ver derivacao no
+    # modulo), mas a composicao de divisao/sqrt em ponto flutuante pode
+    # ficar a ~1e-16 de 1.0 por baixo -- o clamp min(1.0, ...) so protege
+    # o lado de CIMA (valores > 1.0), nao esse residuo de arredondamento
+    # por baixo. Tolerancia de ponto flutuante, nao uma folga metodologica.
+    assert abs(result.ci_high - 1.0) < 1e-9
     assert 0.0 < result.ci_low < 1.0
 
 

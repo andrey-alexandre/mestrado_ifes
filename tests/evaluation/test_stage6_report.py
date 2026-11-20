@@ -74,9 +74,19 @@ def test_build_pairwise_row_backward_compatible_with_5_metric_dict():
     pairwise = compute_pairwise_comparison("A", "B", status_a, status_b, REAL, LESION_IDS)
     diff_ci = {name: _fake_ci() for name in ("accuracy", "precision", "sensitivity", "specificity", "f1")}
     row = build_pairwise_row("Analise X", pairwise, diff_ci)
-    assert set(k for k in row if k.startswith("diff_") and k.endswith("_pp")) == {
+    expected_point_keys = {
         "diff_accuracy_pp", "diff_precision_pp", "diff_sensitivity_pp", "diff_specificity_pp", "diff_f1_pp",
     }
+    # So as chaves de ESTIMATIVA PONTUAL ("diff_<nome>_pp", sem sufixo
+    # adicional) -- "diff_<nome>_ci_low_pp"/"_ci_high_pp" tambem terminam
+    # em "_pp" mas sao outra coisa, por isso o filtro exige que o nome da
+    # metrica (extraido removendo o prefixo/sufixo fixos) nao contenha "_ci_".
+    actual_point_keys = {
+        k for k in row
+        if k.startswith("diff_") and k.endswith("_pp") and "_ci_" not in k
+    }
+    assert actual_point_keys == expected_point_keys
+    assert "diff_coverage_binary_pp" not in row  # dict de 5 chaves nao deve introduzir as 2 extras
 
 
 def test_build_pairwise_row_accepts_extended_7_metric_dict():
