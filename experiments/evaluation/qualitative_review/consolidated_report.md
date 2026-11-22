@@ -6,6 +6,8 @@
 
 Correção de integridade aplicada nesta rodada: 54 células em 6 blocos lesão/modelo (todas em "Modelo D") tinham o status gravado como `"não_avaliável"` (variante acentuada, herdada de uma edição anterior fora do fluxo do script de aplicação) em vez do slug canônico `nao_avaliavel`. Foram normalizadas via substituição literal de texto (sem alterar nenhum julgamento, evidência ou comentário) e a verificação estrutural foi re-executada após a correção.
 
+**Conferência humana (amostra seed 42, n=40, 10 sínteses por modelo — 5 com critério de problema identificado + 5 sem problema identificado por modelo):** realizada em 2026-11-22. Nenhuma discordância em relação aos julgamentos da IA (`presente`/`ausente`) nos 40 casos conferidos. Amostra registrada em `amostra_conferencia_humana_seed42.csv`. Esta conferência valida por amostragem a qualidade dos julgamentos positivos e negativos; não é uma reestimativa da frequência de problemas (ver seção 2) nem substitui validação humana integral das 13.200 células.
+
 ---
 
 ## 1. Cobertura por modelo
