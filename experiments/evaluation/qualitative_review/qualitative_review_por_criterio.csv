@@ -1,0 +1,12 @@
+criterion_id,criterion_label,n_presente,denominador_avaliavel,pct_sobre_avaliavel
+atribuicao_incorreta,Atribuição incorreta,67,1158,5.8
+parecer_inventado,Parecer inventado,19,1158,1.6
+distorcao_inversao_criterio,Distorção ou inversão de critério,104,1158,9.0
+confusao_avaliacao,Confusão de avaliação,0,1158,0.0
+confusao_ausencia,Confusão de ausência,7,1158,0.6
+observacao_propria_sem_origem_clara,Observação própria sem origem clara,135,1158,11.7
+hipotese_como_confirmacao,Hipótese apresentada como confirmação,0,1157,0.0
+contradicao_interna,Contradição interna,41,1158,3.5
+falso_consenso_divergencia_omitida,Falso consenso ou divergência omitida,60,1158,5.2
+decisao_sem_fundamentacao_rastreavel,Decisão sem fundamentação rastreável,191,1157,16.5
+observacao_hipotese_propria_identificada,Observação/hipótese própria claramente identificada,88,1160,7.6
