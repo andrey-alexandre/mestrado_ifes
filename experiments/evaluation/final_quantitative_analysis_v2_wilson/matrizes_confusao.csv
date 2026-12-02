@@ -1,0 +1,15 @@
+sistema_condicao,tp,tn,fp,fn,n_binary
+CNN S0 (300),12,244,31,13,300
+CNN S0 (3000),126,2475,278,121,3000
+GPT VLM-direto S0,25,781,98,33,937
+GPT multiagente S0,39,726,129,11,905
+GPT multiagente S1,46,577,135,17,775
+GPT multiagente S2,47,549,132,12,740
+GPT multiagente S2 (300),7,55,17,1,80
+Gemini VLM-direto S0,165,641,1036,35,1877
+Gemini multiagente S0,106,1644,234,50,2034
+Gemini multiagente S1,86,1660,184,61,1991
+Gemini multiagente S2,83,1657,172,64,1976
+Gemini multiagente S2 (300),13,174,18,3,208
+MedGemma multiagente S2,7,26,55,2,90
+Qwen3-VL multiagente S2,9,176,19,9,213

@@ -102,6 +102,22 @@ MEDGEMMA_CALL_LOG = (
     REPO_ROOT / "experiments" / "multiagent" / "local_300_s2_subset_matrix" / "medgemma1.5_4b-it-q4_K_M"
     / "call_log_main.jsonl"
 )
+# CORREÇÃO (ver docs/reconstruction/34_consolidated_dissertation_status_report.md,
+# seção "Reconciliação 2026-11-20"): o MedGemma rodou uma vez na escala
+# completa de 3.000 lesões ANTES da redução de escopo para 300 (decisão
+# do pesquisador, commit 1ee5998). 22 das 300 lesões da amostra
+# complementar têm sua tentativa oficial de summary/S2 SÓ nesse log
+# antigo (nunca reexecutadas no log novo, porque já existia um registro
+# real e reaproveitável) -- o executor real (`plan_report_after_
+# execution.json`, n_missing_must_run=0) já considera essas 22 chamadas
+# cobertas. Sem este log extra, esta análise as classificava
+# incorretamente como "ausência de execução". Só MedGemma precisa disso
+# -- Gemini/GPT nunca tiveram essa divisão de escopo, e Qwen3-VL nunca
+# rodou na escala de 3.000 (confirmado: 0 ausência de execução nos dois).
+MEDGEMMA_HISTORICAL_CALL_LOG = (
+    REPO_ROOT / "experiments" / "multiagent" / "full_scale_matrix" / "medgemma1.5_4b-it-q4_K_M"
+    / "call_log_main.jsonl"
+)
 QWEN_MODEL = "qwen3-vl:8b-instruct-q4_K_M"
 QWEN_CALL_LOG = (
     REPO_ROOT / "experiments" / "multiagent" / "local_300_s2_subset_matrix" / "qwen3-vl_8b-instruct-q4_K_M"
@@ -161,8 +177,14 @@ def _operational_counts(config: Configuration) -> dict[str, int]:
     return counts
 
 
-def load_vlm_official_selection(model_name: str, call_log_path: Path, reprocessed_path: Optional[Path]) -> OfficialRecordSelection:
+def load_vlm_official_selection(
+    model_name: str, call_log_path: Path, reprocessed_path: Optional[Path],
+    extra_call_log_paths: tuple[Path, ...] = (),
+) -> OfficialRecordSelection:
     rows = load_call_log_rows(call_log_path)
+    for extra_path in extra_call_log_paths:
+        if extra_path.exists():
+            rows = rows + load_call_log_rows(extra_path)
     if reprocessed_path is not None and reprocessed_path.exists():
         rows = merge_gemini_reprocessed_decisao_final(rows, reprocessed_path)
     return select_official_call_records(rows, model_name)
@@ -171,11 +193,12 @@ def load_vlm_official_selection(model_name: str, call_log_path: Path, reprocesse
 def build_configs_for_vlm(
     model_label, model_name, call_log_path, reprocessed_path, manifest_rows, universe, s2_availability,
     conditions, include_vlm_direto, n_planned_expected,
+    extra_call_log_paths: tuple[Path, ...] = (),
 ) -> tuple[dict[str, Configuration], OfficialRecordSelection]:
     if not call_log_path.exists():
         raise FileNotFoundError(f"Call log ausente para {model_label}: {call_log_path}")
 
-    selection = load_vlm_official_selection(model_name, call_log_path, reprocessed_path)
+    selection = load_vlm_official_selection(model_name, call_log_path, reprocessed_path, extra_call_log_paths)
     n_covered = len(selection.record_by_key)
     is_provisional = (n_planned_expected is not None) and (n_covered < n_planned_expected)
     provisional_reason = (
@@ -273,6 +296,7 @@ def main() -> None:
     print("[5/6] Carregando Qwen3-VL/MedGemma (complementar, 300 lesões, só S2) ...")
     medgemma_configs_300, _ = build_configs_for_vlm(
         "MedGemma", MEDGEMMA_MODEL, MEDGEMMA_CALL_LOG, None, manifest_300, "300", s2_availability, ("s2",), False, None,
+        extra_call_log_paths=(MEDGEMMA_HISTORICAL_CALL_LOG,),
     )
     qwen_configs_300, _ = build_configs_for_vlm(
         "Qwen3-VL", QWEN_MODEL, QWEN_CALL_LOG, None, manifest_300, "300", s2_availability, ("s2",), False, None,

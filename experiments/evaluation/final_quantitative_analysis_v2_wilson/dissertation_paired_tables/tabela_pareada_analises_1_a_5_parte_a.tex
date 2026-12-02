@@ -1,0 +1,23 @@
+% Gerado por scripts/export_dissertation_paired_tables.py -- exportacao pura, sem recalculo.
+% Fonte: experiments/evaluation/final_quantitative_analysis_v2_wilson/resultados_completos_nao_arredondados.json
+\begin{table}[ht]
+\centering
+\caption{Diferenças pareadas -- Análises 1-5 (3.000 lesões), parte A}
+\begin{tabular}{lcc}
+\toprule
+Par (1º $-$ 2º) & $\Delta$ Acurácia [IC95\%] & $\Delta$ Precisão [IC95\%] \\
+\midrule
+Gemini multiagente S2 - CNN S0 (3000) & -0,35 [-1,93; 1,21] & 0,22 [-5,11; 5,44] \\
+GPT multiagente S2 - CNN S0 (3000) & -8,92 [-12,16; -5,58] & -13,07 [-21,51; -5,03] \\
+Gemini multiagente S0 - Gemini VLM-direto S0 & 24,32 [21,88; 26,86] & 15,73 [12,98; 18,83] \\
+GPT multiagente S0 - GPT VLM-direto S0 & -3,60 [-5,77; -1,63] & -5,52 [-14,58; 1,70] \\
+Gemini multiagente S1 - Gemini multiagente S0 & 0,18 [-0,31; 0,67] & 0,39 [-1,14; 1,93] \\
+GPT multiagente S1 - GPT multiagente S0 & 0,52 [-0,83; 2,02] & 1,30 [-2,26; 5,28] \\
+Gemini multiagente S2 - Gemini multiagente S0 & 0,06 [-0,49; 0,61] & -0,07 [-1,84; 1,62] \\
+GPT multiagente S2 - GPT multiagente S0 & 1,33 [-0,26; 2,99] & 4,43 [0,00 (=0); 10,28] \\
+Gemini multiagente S2 - Gemini multiagente S1 & -0,18 [-0,65; 0,30] & -0,71 [-2,30; 0,78] \\
+GPT multiagente S2 - GPT multiagente S1 & 0,31 [-0,65; 1,43] & 1,51 [-2,01; 5,85] \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}\footnotesize (=0) indica limite do IC exatamente igual a zero -- o intervalo INCLUI zero (ausência de evidência de diferença detectável), nunca lido como quase excluindo. † indica valor não nulo que arredondaria para 0,00 em 2 casas decimais; mostrado com 4 casas para preservar o sinal.\end{flushleft}
+\end{table}

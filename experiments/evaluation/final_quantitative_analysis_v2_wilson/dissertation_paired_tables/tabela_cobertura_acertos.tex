@@ -1,0 +1,32 @@
+% Gerado por scripts/export_dissertation_paired_tables.py -- exportacao pura, sem recalculo.
+\begin{table}[ht]
+\centering
+\caption{Diferenças de cobertura binária e de acertos sobre o total (manifesto completo)}
+\begin{tabular}{llcc}
+\toprule
+Par (1º $-$ 2º) & $N$ manifesto & $\Delta$ Cobertura binária [IC95\%] & $\Delta$ Acertos/total [IC95\%] \\
+\midrule
+Gemini multiagente S2 - CNN S0 (3000) & 3000 & -34,13 [-35,83; -32,40] & -28,70 [-30,60; -26,80] \\
+GPT multiagente S2 - CNN S0 (3000) & 3000 & -75,33 [-76,87; -73,77] & -66,83 [-68,57; -65,07] \\
+Gemini multiagente S0 - Gemini VLM-direto S0 & 3000 & 5,23 [2,80; 7,70] & 31,47 [29,67; 33,27] \\
+GPT multiagente S0 - GPT VLM-direto S0 & 3000 & -1,07 [-3,20; 1,00] & -1,37 [-3,27; 0,50] \\
+Gemini multiagente S1 - Gemini multiagente S0 & 3000 & -1,43 [-3,20; 0,30] & -0,13 [-1,70; 1,37] \\
+GPT multiagente S1 - GPT multiagente S0 & 3000 & -4,33 [-6,27; -2,33] & -4,73 [-6,47; -3,03] \\
+Gemini multiagente S2 - Gemini multiagente S0 & 3000 & -1,93 [-3,70; -0,23] & -0,33 [-1,90; 1,20] \\
+GPT multiagente S2 - GPT multiagente S0 & 3000 & -5,50 [-7,47; -3,57] & -5,63 [-7,30; -3,93] \\
+Gemini multiagente S2 - Gemini multiagente S1 & 3000 & -0,50 [-2,13; 1,20] & -0,20 [-1,67; 1,37] \\
+GPT multiagente S2 - GPT multiagente S1 & 3000 & -1,17 [-3,10; 0,77] & -0,90 [-2,53; 0,73] \\
+CNN S0 (300) - Gemini multiagente S2 (300) & 300 & 30,67 [25,67; 36,00] & 23,00 [17,33; 29,00] \\
+CNN S0 (300) - GPT multiagente S2 (300) & 300 & 73,33 [68,33; 78,33] & 64,67 [59,00; 70,00] \\
+CNN S0 (300) - Qwen3-VL multiagente S2 & 300 & 29,00 [24,00; 34,33] & 23,67 [17,33; 30,00] \\
+CNN S0 (300) - MedGemma multiagente S2 & 300 & 70,00 [64,67; 75,33] & 74,33 [69,00; 79,33] \\
+Gemini multiagente S2 (300) - GPT multiagente S2 (300) & 300 & 42,67 [35,67; 49,33] & 41,67 [35,33; 47,67] \\
+Gemini multiagente S2 (300) - Qwen3-VL multiagente S2 & 300 & -1,67 [-8,33; 5,00] & 0,67 [-6,00; 7,00] \\
+Gemini multiagente S2 (300) - MedGemma multiagente S2 & 300 & 39,33 [32,00; 46,67] & 51,33 [45,00; 57,67] \\
+GPT multiagente S2 (300) - Qwen3-VL multiagente S2 & 300 & -44,33 [-51,33; -37,33] & -41,00 [-47,00; -34,67] \\
+GPT multiagente S2 (300) - MedGemma multiagente S2 & 300 & -3,33 [-10,33; 3,33] & 9,67 [4,00; 15,33] \\
+Qwen3-VL multiagente S2 - MedGemma multiagente S2 & 300 & 41,00 [33,00; 48,67] & 50,67 [44,00; 57,00] \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}\footnotesize Diferenças calculadas sobre o manifesto completo (3.000 ou 300 lesões, conforme a análise), não sobre a interseção binária -- denominador distinto do das 5 métricas condicionais.\end{flushleft}
+\end{table}

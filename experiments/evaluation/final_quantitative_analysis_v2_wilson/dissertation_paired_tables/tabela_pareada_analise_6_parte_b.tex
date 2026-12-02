@@ -1,0 +1,23 @@
+% Gerado por scripts/export_dissertation_paired_tables.py -- exportacao pura, sem recalculo.
+% Fonte: experiments/evaluation/final_quantitative_analysis_v2_wilson/resultados_completos_nao_arredondados.json
+\begin{table}[ht]
+\centering
+\caption{Diferenças pareadas -- Análise 6 complementar (300 lesões), parte B}
+\begin{tabular}{lccc}
+\toprule
+Par (1º $-$ 2º) & $\Delta$ Sensibilidade [IC95\%] & $\Delta$ Especificidade [IC95\%] & $\Delta$ F1 [IC95\%] \\
+\midrule
+CNN S0 (300) - Gemini multiagente S2 (300) & -25,00 [-47,06; -5,88] & 0,52 [-4,64; 5,67] & -12,46 [-30,00; 3,42] \\
+CNN S0 (300) - GPT multiagente S2 (300) & -12,50 [-40,00; 0,00 (=0)] & 12,50 [1,69; 23,38] & 10,80 [-8,80; 30,00] \\
+CNN S0 (300) - Qwen3-VL multiagente S2 & 0,00 [-22,22; 22,22] & -2,56 [-8,50; 3,50] & -3,84 [-20,00; 12,36] \\
+CNN S0 (300) - MedGemma multiagente S2 & -33,33 [-66,67; 0,00 (=0)] & 55,56 [43,53; 67,47] & 15,06 [-5,61; 35,49] \\
+Gemini multiagente S2 (300) - GPT multiagente S2 (300) & 0,00 [0,00 (=0); 0,00 (=0)] & 7,27 [1,67; 14,81] & 12,12 [2,49; 25,17] \\
+Gemini multiagente S2 (300) - Qwen3-VL multiagente S2 & 15,38 [0,00 (=0); 36,36] & 0,69 [-3,15; 4,64] & 10,61 [-4,01; 26,94] \\
+Gemini multiagente S2 (300) - MedGemma multiagente S2 & 0,00 [-66,67; 62,50] & 51,79 [38,89; 65,39] & 32,22 [5,87; 56,63] \\
+GPT multiagente S2 (300) - Qwen3-VL multiagente S2 & 0,00 [0,00 (=0); 0,00 (=0)] & -5,56 [-14,06; 1,96] & -11,11 [-30,00; 4,17] \\
+GPT multiagente S2 (300) - MedGemma multiagente S2 & -33,33 [-100,00; 0,00 (=0)] & 29,63 [3,23; 56,52] & 2,48 (IC não reportado; 4365/5000 réplicas válidas) \\
+Qwen3-VL multiagente S2 - MedGemma multiagente S2 & -66,67 [-100,00; -20,00] & 50,98 [36,17; 65,31] & -8,44 (IC não reportado; 3179/5000 réplicas válidas) \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}\footnotesize (=0) indica limite do IC exatamente igual a zero -- o intervalo INCLUI zero (ausência de evidência de diferença detectável), nunca lido como quase excluindo. † indica valor não nulo que arredondaria para 0,00 em 2 casas decimais; mostrado com 4 casas para preservar o sinal.\end{flushleft}
+\end{table}
