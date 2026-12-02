@@ -1,0 +1,66 @@
+Complemento dos resultados da dissertação
+
+A. Distribuição por diagnóstico de referência
+
+A unidade da tabela é a lesão, com uma categoria oficial por sistema e condição. Na amostra principal são 247 melanomas e 2.753 não melanomas. Na complementar são 25 melanomas e 275 não melanomas. O exportador cruza as categorias da análise oficial v2 com binary_target de cada manifesto. Usa as fontes reconciliadas do fechamento, inclusive o arquivo reprocessado do Gemini e os dois logs do MedGemma. A seleção oficial usa a tentativa real mais recente por chave. Para Gemini, a junção com o reprocessamento identifica também o horário da tentativa. A CNN conserva as decisões binárias registradas no arquivo de escores.
+
+As oito categorias são positivo, negativo, indeterminado, recusa, resposta inválida, falha técnica, ausência de execução e máscara vazia. A cobertura binária em cada classe real é (positivo + negativo) / total da classe. A proporção de melanomas do manifesto classificados explicitamente como melanoma é TP / total de melanomas. A proporção de não melanomas do manifesto classificados explicitamente como não melanoma é TN / total de não melanomas. O total da classe inclui todas as categorias. Para as métricas condicionais, sensibilidade usa TP/(TP+FN) e especificidade usa TN/(TN+FP), com FN e FP restritos a decisões binárias. Uma resposta indeterminada conserva sua categoria operacional.
+
+O exportador confere os identificadores e a composição dos manifestos, as margens das oito categorias e as quatro células das matrizes oficiais. Escreve em tabelas/ dentro deste diretório. Os percentuais descritivos são apresentados com dez casas no CSV e no LaTeX. As contagens e os denominadores conservam as frações exatas.
+
+B. Conferência das interpretações
+
+As afirmações conferidas vêm do parecer de Claude Opus (M1, pp. 59–61, 75–76 e 78) e de docs/reconstruction/34_consolidated_dissertation_status_report.md, seções 4 e 6. O parecer de Gemini descreve a queda de cobertura em S2 na sua síntese. A fonte numérica é experiments/evaluation/final_quantitative_analysis_v2_wilson/tabela_pareada_suplementar.csv. As referências de página são as dos pareceres. O PDF e o LaTeX da dissertação não estavam disponíveis para verificação direta no workspace.
+
+Contraste em pontos percentuais (pp), seguido do IC95% oficial, com a precisão do CSV
+
+- Gemini S2−S0, cobertura: −1.9333333333333425 [−3.699999999999992; −0.23333333333334094]. IC exclui zero.
+- GPT S2−S0, cobertura: −5.500000000000002 [−7.466666666666669; −3.566666666666668]. IC exclui zero.
+- Gemini S2−S0, acertos sobre o total: −0.33333333333334103 [−1.9000000000000017; 1.200000000000001]. Queda pontual com IC incluindo zero.
+- GPT S2−S0, acertos sobre o total: −5.633333333333335 [−7.300833333333334; −3.933333333333333]. IC exclui zero.
+- Gemini S1−S0, cobertura: −1.433333333333342 [−3.200000000000003; 0.30000000000000027]. Queda pontual com IC incluindo zero.
+- GPT S1−S0, cobertura: −4.333333333333334 [−6.26666666666667; −2.3325000000000107]. IC exclui zero.
+
+A generalização de queda detectável em cobertura e acertos para ambos os modelos excede esses resultados. S2−S0 é a Análise 4. A Análise 5 avalia S2−S1, e os IC oficiais de cobertura e acertos sobre o total incluem zero nos dois modelos. No texto, explicitar o contraste, o indicador e o modelo.
+
+Sensibilidade pareada CNN−Gemini S2
+
+- 3.000 lesões: −5.442176870748295 pp [−13.924786576390924; 3.2900182990589095], com 1.976 decisões binárias em comum, das quais 147 melanomas. O sinal e a ordem dos limites foram invertidos em relação à linha oficial Gemini−CNN.
+- 300 lesões: −25.0 pp [−47.05882352941176; −5.882352941176472], com 208 decisões binárias em comum, das quais 16 melanomas.
+
+O IC exclui zero no subconjunto e inclui zero na amostra principal. A diferença entre essas duas leituras não estabelece uma diferença entre os efeitos. O subconjunto provém da amostra principal. A análise oficial não estima um contraste entre os dois efeitos.
+
+Análise 6. Leitura dos IC publicados, com todos os valores e limites na precisão original no quadro de exportação
+
+Na interseção binária, a especificidade favorece a CNN frente ao GPT. Acurácia e especificidade favorecem a CNN frente ao MedGemma. A sensibilidade favorece Gemini frente à CNN. Gemini tem diferenças de acurácia, precisão, especificidade e F1 com IC acima de zero frente a GPT e a MedGemma. Frente a MedGemma, GPT tem especificidade maior e Qwen3-VL tem acurácia e especificidade maiores e sensibilidade menor. Nos pares CNN−Qwen3-VL, Gemini−Qwen3-VL e GPT−Qwen3-VL, os cinco IC condicionais incluem zero. No manifesto inteiro, a CNN tem diferenças de cobertura e de acertos totais acima de zero frente aos quatro multiagentes. Gemini−Qwen3-VL tem ambos os IC operacionais incluindo zero. Para GPT−MedGemma, o IC da cobertura inclui zero e o de acertos sobre o total exclui zero, a favor do GPT. Assim, a afirmação de que MedGemma teve a menor cobertura também precisa ser qualificada. GPT teve 80/300 e MedGemma, 90/300, com IC pareado de cobertura incluindo zero.
+
+Para Gemini−GPT, nas 62 lesões em comum (7 melanomas), as quatro diferenças omitidas na síntese da Análise 6, segundo o parecer M1, são:
+
+- Acurácia: 6.451612903225801 pp [1.492537313432829; 13.208240843507202].
+- Precisão: 14.54545454545454 pp [2.573529411764708; 33.33333333333333].
+- Especificidade: 7.272727272727275 pp [1.6666666666666607; 14.814814814814813].
+- F1: 12.1212121212121 pp [2.49337121212121; 25.174825174825173].
+
+O parecer M2 de Claude Opus menciona três contagens. A tabela operacional conta 180 respostas inválidas do MedGemma. O Eixo 5 v3 agrega 191 casos sob “contrato ausente ou inválido” no cruzamento por referência, incluindo as 180 inválidas, 1 recusa, 8 falhas técnicas, 1 ausência de execução e 1 máscara vazia. A revisão qualitativa reporta 38 lesões com pelo menos um critério marcado como não avaliável, predominantemente o bloco inteiro. As fontes são tabela_operacional.csv, experiments/evaluation/five_axes_complement_v3_2026_11_26/eixo5_categoria_x_referencia_por_modelo.csv e experiments/evaluation/qualitative_review/consolidated_report.md.
+
+As dez interseções da Análise 6 contêm 30 a 213 lesões, com 3 a 18 melanomas. Na ordem oficial, os totais (melanomas / não melanomas) são 208 (16/192), 80 (8/72), 213 (18/195), 90 (9/81), 62 (7/55), 158 (13/145), 61 (5/56), 60 (6/54), 30 (3/27) e 57 (6/51). O número 16 na comparação CNN−Gemini conta melanomas entre 208 casos. O número 30 na comparação GPT−MedGemma é o total, que inclui 3 melanomas. Na Análise 4, GPT S2−S0 tem 375 lesões na interseção, incluindo 16 melanomas.
+
+C. Procedimento oficial v2
+
+Os intervalos de bootstrap são percentílicos de 95%, com percentis 2,5 e 97,5 calculados por interpolação linear. Foram geradas 5.000 réplicas com random.Random e semente 42 em cada manifesto. A unidade reamostrada é a lesão (lesion_id). Em cada estrato de diagnóstico dx, sorteia-se com reposição exatamente a quantidade daquele estrato no manifesto. Os tamanhos, na ordem akiec / bcc / bkl / df / mel / nv / vasc, são 92 / 131 / 292 / 29 / 247 / 2.170 / 39 na amostra principal e 9 / 13 / 29 / 3 / 25 / 217 / 4 na complementar. A mesma lista de IDs sorteados, incluindo repetições, é usada em ambos os lados de cada par e reutilizada entre sistemas e condições do mesmo manifesto.
+
+Para as cinco métricas condicionais pareadas, calcula-se uma única vez a interseção observada de decisões binárias. Em cada réplica do manifesto, filtra-se a lista sorteada por pertinência àquela interseção, preservando a multiplicidade de cada lesão, e recalculam-se os dois lados e a diferença. O tamanho e a composição diagnóstica da interseção reamostrada podem variar. Para F1 individual, as decisões binárias do sistema são selecionadas dentro de cada réplica. Cobertura e acertos sobre o total usam a réplica inteira nas diferenças pareadas. A revisão v2 aplica Wilson sem correção de continuidade às seis proporções individuais publicadas. São intervalos binomiais aproximados para as proporções observadas.
+
+Uma métrica com denominador zero é indefinida. O F1 implementado é a média harmônica de precisão e sensibilidade, ambas definidas e com soma positiva. Assim, precisão e sensibilidade simultaneamente nulas também tornam F1 indefinido neste código. Uma diferença só entra na distribuição da métrica se ambos os lados forem definidos na réplica. Exige-se pelo menos 4.750 valores válidos entre 5.000. Abaixo disso, conserva-se a estimativa pontual definida e omite-se o IC. Na Análise 6, isso ocorreu para F1 em GPT−MedGemma (4.365, interseção 30) e Qwen3-VL−MedGemma (3.179, interseção 57).
+
+Um intervalo [0;0] indica que os dois percentis empíricos da diferença ficaram em zero nas réplicas válidas. Predições iguais para as lesões que contribuem ao numerador e denominador de uma métrica podem produzir esse resultado. Um intervalo degenerado pode ocultar variação nas caudas e a reamostragem só representa os padrões observados nessa interseção. A igualdade do desempenho na população ou a equivalência clínica não decorrem de [0;0]. Um limite exatamente zero conta como inclusão de zero. As inferências são exploratórias e os intervalos são nominais, sem ajuste de multiplicidade. As interseções variam entre pares, e a coleção de contrastes não autoriza um ranking geral. Nenhuma métrica primária é designada retrospectivamente.
+
+Fontes de implementação e execução: scripts/run_final_quantitative_analysis_v2_wilson.py, src/evaluation/stage6_bootstrap.py, src/evaluation/stage6_bootstrap_ci.py, src/evaluation/stage6_metrics.py, src/evaluation/stage6_pairwise.py, metadados_reproducao.json do fechamento v2, registro do subconjunto e relatório de verificação do manifesto principal.
+
+Leitura crítica dos pareceres
+
+- Gemini ACH-03 e Claude Opus A1/M2: a distribuição por diagnóstico é verificável. Por exemplo, o GPT S2 no subconjunto emitiu 8 decisões binárias entre 25 melanomas (7 positivas e 1 negativa) e 17 indeterminadas, conforme o Eixo 5 e a matriz oficial. Na amostra principal, o GPT S2 classificou explicitamente como melanoma 47 de 247 melanomas. O estudo não mediu dificuldade da lesão e não permite atribuir a indeterminação a uma seleção dos casos “mais fáceis” ou “ambíguos”. A elevada sensibilidade condicional usa somente casos decididos, com denominador diferente do total de melanomas.
+- Claude Opus A2: a síntese da Análise 1 deve indicar o contraste com CNN S0, o compromisso entre sensibilidade condicional e os outros resultados do GPT e as diferenças no manifesto inteiro. No Gemini S2, os cinco IC condicionais incluem zero frente à CNN na amostra principal. As duas coberturas são 1.976/3.000 e 3.000/3.000, e os acertos sobre o total são 1.740/3.000 e 2.601/3.000, respectivamente. Fonte: matrizes_confusao.csv e tabela_pareada_suplementar.csv oficiais.
+- Gemini ACH-01/04 e Claude Opus A3/04: documentar as rotas e qualificar a Análise 2 como contraste de configurações, pois a tarefa do prompt, a quantidade de chamadas e a releitura da imagem mudaram juntas. Ver reprodutibilidade.txt.
+- Gemini ACH-02/07 e Claude Opus A5/M6: o histórico documenta a recuperação do Gemini e a leitura dos logs do MedGemma. A conferência contra as margens oficiais demonstra consistência da exportação com o fechamento. Ela não constitui validação independente da interpretação do texto de todas as chamadas. A revisão visual fica no chat textual. Ver figura_13.txt.
+- Claude Opus M1/M3: corrigir as leituras dos intervalos e a descrição dos denominadores. A proposta de escolher retrospectivamente uma métrica primária ou trocar o método de intervalo não foi implementada. As propostas de encaminhamento por indeterminação, MCC, acurácia balanceada, AUC, novos testes, novos intervalos e novas comparações não foram implementadas nesta entrega. As demais recomendações editoriais, bibliográficas e qualitativas cabem à revisão textual.
