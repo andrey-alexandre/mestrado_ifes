@@ -1,0 +1,47 @@
+{
+  "manifest": "C:\\Projetos\\IFES\\mestrado_ifes\\experiments\\sampling\\sample_manifest.csv",
+  "expected_n": 3000,
+  "uniqueness": {
+    "n_rows": 3000,
+    "n_distinct_lesion_ids": 3000,
+    "expected_n": 3000,
+    "lesion_count_matches_expected": true,
+    "one_image_per_lesion": true,
+    "n_distinct_image_ids": 3000,
+    "no_duplicate_image_ids": true,
+    "duplicate_lesion_ids": [],
+    "duplicate_image_ids": [],
+    "ok": true
+  },
+  "quotas": {
+    "population_check_ok": true,
+    "expected_quotas": {
+      "akiec": 92,
+      "bcc": 131,
+      "bkl": 292,
+      "df": 29,
+      "mel": 247,
+      "nv": 2170,
+      "vasc": 39
+    },
+    "actual_counts_by_category": {
+      "akiec": 92,
+      "bcc": 131,
+      "bkl": 292,
+      "df": 29,
+      "mel": 247,
+      "nv": 2170,
+      "vasc": 39
+    },
+    "mismatches": {},
+    "ok": true
+  },
+  "masks": {
+    "n_checked": 3000,
+    "n_with_mask": 3000,
+    "n_missing_mask": 0,
+    "missing_image_ids": [],
+    "ok": true
+  },
+  "overall_ok": true
+}

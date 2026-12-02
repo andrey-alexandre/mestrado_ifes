@@ -1,0 +1,191 @@
+{
+  "status": "DADOS SIMULADOS -- NAO E UMA AVALIACAO REAL",
+  "systems": {
+    "sistema_a_S0": {
+      "pairing": {
+        "n_missing": 3,
+        "missing_lesion_ids": [
+          "HAM_0000001",
+          "HAM_0000002",
+          "HAM_0000003"
+        ],
+        "duplicate_lesion_ids": {
+          "HAM_0000011": [
+            "/sim/sistema_a_S0/ISIC_0000011.jpg",
+            "/sim/sistema_a_S0/outra_pasta/ISIC_0000011.jpg"
+          ]
+        },
+        "orphan_paths": [
+          "/sim/sistema_a_S0/ISIC_9999999.jpg"
+        ]
+      },
+      "indicators": {
+        "n_total": 60,
+        "n_positivo": 20,
+        "n_negativo": 34,
+        "n_indeterminado": 2,
+        "n_ausente": 3,
+        "n_nao_reconhecido": 1,
+        "binary_metrics": {
+          "n_binary": 54,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "tp": 20,
+          "tn": 34,
+          "fp": 0,
+          "fn": 0
+        },
+        "coverage_binary": 0.9,
+        "valid_output_rate": 0.9333333333333333,
+        "accuracy_over_total": 0.9,
+        "indeterminado_breakdown": {
+          "by_real_class": {
+            "nao_melanoma": {
+              "count": 2,
+              "total_in_class": 40,
+              "rate": 0.05
+            },
+            "melanoma": {
+              "count": 0,
+              "total_in_class": 20,
+              "rate": 0.0
+            }
+          }
+        }
+      }
+    },
+    "sistema_b_S1": {
+      "pairing": {
+        "n_missing": 5,
+        "missing_lesion_ids": [
+          "HAM_0000021",
+          "HAM_0000022",
+          "HAM_0000023",
+          "HAM_0000024",
+          "HAM_0000025"
+        ],
+        "duplicate_lesion_ids": {
+          "HAM_0000041": [
+            "/sim/sistema_b_S1/ISIC_0000041.jpg",
+            "/sim/sistema_b_S1/outra_pasta/ISIC_0000041.jpg"
+          ]
+        },
+        "orphan_paths": []
+      },
+      "indicators": {
+        "n_total": 60,
+        "n_positivo": 19,
+        "n_negativo": 35,
+        "n_indeterminado": 1,
+        "n_ausente": 5,
+        "n_nao_reconhecido": 0,
+        "binary_metrics": {
+          "n_binary": 54,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "tp": 19,
+          "tn": 35,
+          "fp": 0,
+          "fn": 0
+        },
+        "coverage_binary": 0.9,
+        "valid_output_rate": 0.9166666666666666,
+        "accuracy_over_total": 0.9,
+        "indeterminado_breakdown": {
+          "by_real_class": {
+            "nao_melanoma": {
+              "count": 0,
+              "total_in_class": 40,
+              "rate": 0.0
+            },
+            "melanoma": {
+              "count": 1,
+              "total_in_class": 20,
+              "rate": 0.05
+            }
+          }
+        }
+      }
+    }
+  },
+  "bootstrap": {
+    "n_replicas_demo": 20,
+    "nota": "numero de replicas so para demonstracao, NAO e o B final da analise definitiva.",
+    "original_category_counts": {
+      "nv": 30,
+      "mel": 20,
+      "bkl": 10
+    },
+    "quota_preserved_every_replica": true,
+    "same_replica_reused_across_systems": true,
+    "per_replica": [
+      {
+        "replica_index": 0,
+        "category_counts": {
+          "bkl": 10,
+          "mel": 20,
+          "nv": 30
+        },
+        "quota_preserved": true,
+        "replica_len": 60,
+        "per_system": {
+          "sistema_a_S0": {
+            "accuracy_over_total": 0.9,
+            "binary_accuracy": 1.0
+          },
+          "sistema_b_S1": {
+            "accuracy_over_total": 0.8666666666666667,
+            "binary_accuracy": 1.0
+          }
+        }
+      },
+      {
+        "replica_index": 1,
+        "category_counts": {
+          "bkl": 10,
+          "mel": 20,
+          "nv": 30
+        },
+        "quota_preserved": true,
+        "replica_len": 60,
+        "per_system": {
+          "sistema_a_S0": {
+            "accuracy_over_total": 0.9333333333333333,
+            "binary_accuracy": 1.0
+          },
+          "sistema_b_S1": {
+            "accuracy_over_total": 0.9333333333333333,
+            "binary_accuracy": 1.0
+          }
+        }
+      },
+      {
+        "replica_index": 2,
+        "category_counts": {
+          "bkl": 10,
+          "mel": 20,
+          "nv": 30
+        },
+        "quota_preserved": true,
+        "replica_len": 60,
+        "per_system": {
+          "sistema_a_S0": {
+            "accuracy_over_total": 0.85,
+            "binary_accuracy": 1.0
+          },
+          "sistema_b_S1": {
+            "accuracy_over_total": 0.9333333333333333,
+            "binary_accuracy": 1.0
+          }
+        }
+      }
+    ],
+    "replica_identity_check": "A mesma lista replicas[i] (com repeticoes) foi passada como expected_lesion_ids para TODOS os sistemas em cada replica -- nao houve resorteio independente por sistema. Verificado por construcao do loop acima, nao apenas por inspecao do resultado."
+  }
+}

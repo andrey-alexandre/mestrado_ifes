@@ -1,0 +1,40 @@
+{
+  "status": "TODAS AS VERIFICACOES PASSARAM",
+  "checks": {
+    "image_mask_alignment": "PASSOU",
+    "weight_update": "PASSOU",
+    "checkpoint_save_reload": "PASSOU",
+    "predicted_mask_shape": "PASSOU"
+  },
+  "image_mask_correspondence": {
+    "n_images": 2594,
+    "n_masks": 2594,
+    "n_matched": 2594,
+    "n_only_in_images": 0,
+    "n_only_in_masks": 0,
+    "ok": true,
+    "only_in_images_sample": [],
+    "only_in_masks_sample": []
+  },
+  "n_pilot_images": 12,
+  "pilot_image_ids": [
+    "ISIC_0000000",
+    "ISIC_0000001",
+    "ISIC_0000003",
+    "ISIC_0000004",
+    "ISIC_0000006",
+    "ISIC_0000007",
+    "ISIC_0000008",
+    "ISIC_0000009",
+    "ISIC_0000011",
+    "ISIC_0000012",
+    "ISIC_0000013",
+    "ISIC_0000014"
+  ],
+  "target_size": 256,
+  "unet_source": "implementado diretamente em src/segmentation/unet_model.py (Image_Segmentation.code.network nao esta instalado neste ambiente, confirmado por tentativa de import)",
+  "folds_file": "C:\\Projetos\\IFES\\mestrado_ifes\\experiments\\segmentation\\isic2018_task1_folds.json",
+  "lesion_grouping_available": false,
+  "lesion_grouping_limitation": "ISIC2018 Task1 nao tem nenhum arquivo de metadados com lesion_id (confirmado por inspecao direta dos dois zips e do diretorio ao lado deles) -- os folds usam um grupo por imagem, nao por lesao.",
+  "ham10000_touched": false
+}
