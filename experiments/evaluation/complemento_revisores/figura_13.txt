@@ -1,0 +1,38 @@
+Figura 13, p. impressa 48 de main(5).pdf — registro para a legenda “Exemplo real de execução”
+
+Caso confirmado nos artefatos históricos: Gemini multiagente S2, papel summary, HAM_0000193 / ISIC_0027950, tentativa 2026-11-16T22:41:36.177893+00:00. A lesão está nos dois manifestos, com dx=akiec e referência não melanoma. Há uma linha histórica de síntese S2 para a chave e uma linha reprocessada com o mesmo horário. Os campos relatados por Claude Opus para a Figura 13 correspondem aos campos históricos encontrados. Gemini relata ausência da imagem na sua cópia, enquanto Claude Opus descreve uma figura legível em ampliação. A identificação quantitativa vem dos registros. A correspondência visual e a revisão da legenda cabem ao chat textual.
+
+Estado no log histórico
+
+- call_status=ok
+- classified_status=nao_reconhecido
+- classified_status_v2=negativo (classificador textual histórico)
+- decision_status=field_absent
+- decisao_final=null
+
+Texto final recuperado do campo recovered_text, transcrição da resposta do modelo
+
+A análise integrada dos pareceres técnicos revela uma divergência significativa entre os métodos aplicados, o que exige uma avaliação cuidadosa da imagem dermatoscópica fornecida.
+
+**Análise Comparativa:**
+
+1.  **Concordância e Conflito:** Os algoritmos ABCD e Menzies, que tendem a focar em critérios de simetria global e presença de estruturas clássicas de malignidade (como véu azul-branco ou pseudópodes), classificam a lesão como benigna. Em contrapartida, o SPCL (Seven Point Checklist) identifica elementos de preocupação, especificamente a presença de vasos atípicos e um padrão de pigmentação heterogêneo, resultando em uma pontuação que sugere a necessidade de investigação clínica.
+2.  **Avaliação da Imagem:** Ao observar a imagem, nota-se uma lesão com vascularização proeminente (vasos lineares e arboriformes) e uma distribuição de pigmento que, embora não apresente estruturas de alto risco como o véu azul-branco, exibe uma desorganização estrutural. A presença de vasos atípicos, conforme apontado pelo SPCL, é um marcador que frequentemente eleva o índice de suspeição em lesões melanocíticas ou não melanocíticas (como carcinomas basocelulares pigmentados).
+3.  **Integração:** Existe um conflito claro: enquanto os métodos baseados em "regras de ouro" (ABCD/Menzies) não atingem o limiar de malignidade devido à ausência de critérios específicos (como pseudópodes ou rede pigmentada atípica clássica), o SPCL detecta características morfológicas (vasos e pigmentação focal) que são clinicamente relevantes. A discrepância entre os algoritmos sugere que a lesão possui características atípicas que não se encaixam perfeitamente nos modelos de triagem simplificados.
+
+**Conclusão:**
+Dada a presença de vasos atípicos e a heterogeneidade da pigmentação, a lesão apresenta características que impedem uma classificação definitiva como benigna apenas com base em algoritmos automatizados. A divergência entre os pareceres, especialmente a pontuação elevada no SPCL, indica que a lesão possui complexidade morfológica suficiente para exigir uma avaliação presencial por um dermatologista, possivelmente com auxílio de biópsia, para descartar malignidade. Portanto, a evidência é insuficiente para uma classificação binária segura neste momento.
+
+decisao_final: indeterminado
+
+Reprocessamento e uso na análise
+
+O reprocessamento recuperou texto de uma representação de lista de blocos (recovered_from_list_repr), com reprocessed_decision_status=ok e reprocessed_decisao_final=indeterminado. A categoria operacional nas duas amostras foi indeterminado. Ela entra no total por referência não melanoma e fica fora das métricas binárias e do numerador de cobertura. O valor histórico negativo de classified_status_v2 não é a decisão oficial. O log histórico registra a divergência do extrator inicial, e a recuperação está em um artefato separado.
+
+Extensão confirmada no relatório existente
+
+Em experiments/multiagent/full_scale_matrix/gemini-3.1-flash-lite/, consultar call_log_main.jsonl, reprocessing/call_log_main.decisao_final_reprocessed.jsonl e reprocessing/decisao_final_reprocessing_report.json. O relatório documenta 11.992 registros aplicáveis com call_status=ok (3.000 de VLM-direto e 8.992 de síntese) para os quais a decisão ausente foi recuperada. O relatório também documenta 56.055 linhas históricas, 38.976 chaves planejadas, 64 chaves com múltiplas tentativas reais e 8 falhas técnicas no resultado final por chave. O denominador 11.992 descreve a recuperação das chamadas de papéis decisórios aplicáveis. Os demais papéis e falhas se regem por seus próprios status. Ver docs/reconstruction/30_real_lesion_evaluation_protocol.md, seção sobre reprocessamento do Gemini, e docs/reconstruction/34_consolidated_dissertation_status_report.md, §2. O caso foi localizado diretamente, sem repetir a auditoria de todas as chamadas.
+
+Complemento para a referência ao MedGemma no texto
+
+O fechamento v2 inclui o log histórico em full_scale_matrix/medgemma1.5_4b-it-q4_K_M/ e o da matriz de 300 em local_300_s2_subset_matrix/medgemma1.5_4b-it-q4_K_M/. Na reconciliação de 2026-11-20/21 (doc 34, §2), das 22 ausências atribuídas ao fechamento anterior, 21 mudaram de categoria (7 positivas, todas falsos positivos, e 14 inválidas). HAM_0007507 permanece sem registro de execução. HAM_0004545 é a lesão com máscara vazia no subconjunto. O aproveitamento de tentativa anterior é uma leitura do histórico existente. O episódio HAM_0001621 tem falha seguida de outra tentativa sob mudança operacional documentada.

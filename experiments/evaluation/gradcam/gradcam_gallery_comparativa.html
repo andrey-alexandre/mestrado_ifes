@@ -1,0 +1,299 @@
+<!doctype html><html lang='pt-br'><head><meta charset='utf-8'>
+<title>Galeria comparativa Grad-CAM -- original / input CNN / overlay (classe-alvo: melanoma)</title>
+<style>body{font-family:sans-serif;margin:2em;max-width:1200px;}
+.card{border:1px solid #ccc;padding:0.75em;margin-bottom:1.25em;}
+.imgs{display:flex;gap:0.75em;flex-wrap:wrap;}
+.imgs figure{margin:0;width:220px;}
+.imgs img{width:100%;border:1px solid #ddd;}
+.imgs figcaption{font-size:0.8em;color:#666;text-align:center;}
+.meta{color:#444;font-size:0.9em;}
+.status-ok{color:#2a7;}
+</style></head><body>
+<h1>Galeria comparativa Grad-CAM -- CNN EfficientNetV2-S (classe-alvo: melanoma, sempre)</h1>
+<p><strong>Aviso:</strong> analise qualitativa exploratoria -- localizacao aparente da ativacao, distribuicao visual e coincidencia com artefatos visiveis. Nao comprova raciocinio clinico, correcao do modelo nem causalidade. Normalizacao min-max por imagem (nao comparar magnitude absoluta entre casos). Amostra fixa: 10 TP + 10 TN + 10 FP + 10 FN, semente 42 -- nenhum mapa novo foi gerado, nenhuma ampliacao da amostra.</p>
+<p>Esta e uma apresentacao derivada (lado a lado) da mesma amostra/imagens da galeria original <code>gradcam_gallery.html</code>, que permanece inalterada.</p>
+<h2>TP (10 casos)</h2>
+<div class='card'>
+<p class='meta'><strong>HAM_0000107</strong> (ISIC_0033299) | dx=mel | alvo_real=melanoma | predito=melanoma | escore_melanoma=1.0000</p>
+<div class='imgs'>
+<figure><img src='images/TP_HAM_0000107_ISIC_0033299_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TP_HAM_0000107_ISIC_0033299_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TP_HAM_0000107_ISIC_0033299_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0000563</strong> (ISIC_0027900) | dx=mel | alvo_real=melanoma | predito=melanoma | escore_melanoma=0.5158</p>
+<div class='imgs'>
+<figure><img src='images/TP_HAM_0000563_ISIC_0027900_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TP_HAM_0000563_ISIC_0027900_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TP_HAM_0000563_ISIC_0027900_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0000709</strong> (ISIC_0034006) | dx=mel | alvo_real=melanoma | predito=melanoma | escore_melanoma=0.9880</p>
+<div class='imgs'>
+<figure><img src='images/TP_HAM_0000709_ISIC_0034006_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TP_HAM_0000709_ISIC_0034006_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TP_HAM_0000709_ISIC_0034006_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0000876</strong> (ISIC_0026531) | dx=mel | alvo_real=melanoma | predito=melanoma | escore_melanoma=0.9592</p>
+<div class='imgs'>
+<figure><img src='images/TP_HAM_0000876_ISIC_0026531_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TP_HAM_0000876_ISIC_0026531_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TP_HAM_0000876_ISIC_0026531_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0001607</strong> (ISIC_0028508) | dx=mel | alvo_real=melanoma | predito=melanoma | escore_melanoma=0.9901</p>
+<div class='imgs'>
+<figure><img src='images/TP_HAM_0001607_ISIC_0028508_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TP_HAM_0001607_ISIC_0028508_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TP_HAM_0001607_ISIC_0028508_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0001747</strong> (ISIC_0029575) | dx=mel | alvo_real=melanoma | predito=melanoma | escore_melanoma=1.0000</p>
+<div class='imgs'>
+<figure><img src='images/TP_HAM_0001747_ISIC_0029575_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TP_HAM_0001747_ISIC_0029575_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TP_HAM_0001747_ISIC_0029575_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0001986</strong> (ISIC_0025512) | dx=mel | alvo_real=melanoma | predito=melanoma | escore_melanoma=0.9652</p>
+<div class='imgs'>
+<figure><img src='images/TP_HAM_0001986_ISIC_0025512_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TP_HAM_0001986_ISIC_0025512_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TP_HAM_0001986_ISIC_0025512_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0005084</strong> (ISIC_0028505) | dx=mel | alvo_real=melanoma | predito=melanoma | escore_melanoma=0.9996</p>
+<div class='imgs'>
+<figure><img src='images/TP_HAM_0005084_ISIC_0028505_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TP_HAM_0005084_ISIC_0028505_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TP_HAM_0005084_ISIC_0028505_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0005400</strong> (ISIC_0029363) | dx=mel | alvo_real=melanoma | predito=melanoma | escore_melanoma=0.1076</p>
+<div class='imgs'>
+<figure><img src='images/TP_HAM_0005400_ISIC_0029363_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TP_HAM_0005400_ISIC_0029363_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TP_HAM_0005400_ISIC_0029363_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0005724</strong> (ISIC_0030032) | dx=mel | alvo_real=melanoma | predito=melanoma | escore_melanoma=0.7587</p>
+<div class='imgs'>
+<figure><img src='images/TP_HAM_0005724_ISIC_0030032_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TP_HAM_0005724_ISIC_0030032_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TP_HAM_0005724_ISIC_0030032_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<h2>TN (10 casos)</h2>
+<div class='card'>
+<p class='meta'><strong>HAM_0000291</strong> (ISIC_0028263) | dx=nv | alvo_real=nao_melanoma | predito=nao_melanoma | escore_melanoma=0.0026</p>
+<div class='imgs'>
+<figure><img src='images/TN_HAM_0000291_ISIC_0028263_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TN_HAM_0000291_ISIC_0028263_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TN_HAM_0000291_ISIC_0028263_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0001059</strong> (ISIC_0029282) | dx=nv | alvo_real=nao_melanoma | predito=nao_melanoma | escore_melanoma=0.0000</p>
+<div class='imgs'>
+<figure><img src='images/TN_HAM_0001059_ISIC_0029282_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TN_HAM_0001059_ISIC_0029282_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TN_HAM_0001059_ISIC_0029282_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0001296</strong> (ISIC_0028316) | dx=bcc | alvo_real=nao_melanoma | predito=nao_melanoma | escore_melanoma=0.0003</p>
+<div class='imgs'>
+<figure><img src='images/TN_HAM_0001296_ISIC_0028316_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TN_HAM_0001296_ISIC_0028316_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TN_HAM_0001296_ISIC_0028316_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0001414</strong> (ISIC_0024473) | dx=nv | alvo_real=nao_melanoma | predito=nao_melanoma | escore_melanoma=0.0000</p>
+<div class='imgs'>
+<figure><img src='images/TN_HAM_0001414_ISIC_0024473_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TN_HAM_0001414_ISIC_0024473_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TN_HAM_0001414_ISIC_0024473_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0001799</strong> (ISIC_0028675) | dx=nv | alvo_real=nao_melanoma | predito=nao_melanoma | escore_melanoma=0.0000</p>
+<div class='imgs'>
+<figure><img src='images/TN_HAM_0001799_ISIC_0028675_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TN_HAM_0001799_ISIC_0028675_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TN_HAM_0001799_ISIC_0028675_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0002808</strong> (ISIC_0031503) | dx=nv | alvo_real=nao_melanoma | predito=nao_melanoma | escore_melanoma=0.0005</p>
+<div class='imgs'>
+<figure><img src='images/TN_HAM_0002808_ISIC_0031503_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TN_HAM_0002808_ISIC_0031503_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TN_HAM_0002808_ISIC_0031503_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0003086</strong> (ISIC_0032349) | dx=akiec | alvo_real=nao_melanoma | predito=nao_melanoma | escore_melanoma=0.0000</p>
+<div class='imgs'>
+<figure><img src='images/TN_HAM_0003086_ISIC_0032349_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TN_HAM_0003086_ISIC_0032349_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TN_HAM_0003086_ISIC_0032349_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0003458</strong> (ISIC_0029613) | dx=bkl | alvo_real=nao_melanoma | predito=nao_melanoma | escore_melanoma=0.0001</p>
+<div class='imgs'>
+<figure><img src='images/TN_HAM_0003458_ISIC_0029613_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TN_HAM_0003458_ISIC_0029613_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TN_HAM_0003458_ISIC_0029613_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0006855</strong> (ISIC_0030842) | dx=nv | alvo_real=nao_melanoma | predito=nao_melanoma | escore_melanoma=0.0000</p>
+<div class='imgs'>
+<figure><img src='images/TN_HAM_0006855_ISIC_0030842_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TN_HAM_0006855_ISIC_0030842_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TN_HAM_0006855_ISIC_0030842_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0007487</strong> (ISIC_0030097) | dx=nv | alvo_real=nao_melanoma | predito=nao_melanoma | escore_melanoma=0.0000</p>
+<div class='imgs'>
+<figure><img src='images/TN_HAM_0007487_ISIC_0030097_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/TN_HAM_0007487_ISIC_0030097_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/TN_HAM_0007487_ISIC_0030097_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<h2>FP (10 casos)</h2>
+<div class='card'>
+<p class='meta'><strong>HAM_0000562</strong> (ISIC_0026166) | dx=nv | alvo_real=nao_melanoma | predito=melanoma | escore_melanoma=0.4505</p>
+<div class='imgs'>
+<figure><img src='images/FP_HAM_0000562_ISIC_0026166_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FP_HAM_0000562_ISIC_0026166_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FP_HAM_0000562_ISIC_0026166_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0000632</strong> (ISIC_0031070) | dx=nv | alvo_real=nao_melanoma | predito=melanoma | escore_melanoma=0.1887</p>
+<div class='imgs'>
+<figure><img src='images/FP_HAM_0000632_ISIC_0031070_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FP_HAM_0000632_ISIC_0031070_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FP_HAM_0000632_ISIC_0031070_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0001264</strong> (ISIC_0034230) | dx=nv | alvo_real=nao_melanoma | predito=melanoma | escore_melanoma=0.7707</p>
+<div class='imgs'>
+<figure><img src='images/FP_HAM_0001264_ISIC_0034230_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FP_HAM_0001264_ISIC_0034230_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FP_HAM_0001264_ISIC_0034230_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0001520</strong> (ISIC_0027294) | dx=akiec | alvo_real=nao_melanoma | predito=melanoma | escore_melanoma=0.9992</p>
+<div class='imgs'>
+<figure><img src='images/FP_HAM_0001520_ISIC_0027294_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FP_HAM_0001520_ISIC_0027294_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FP_HAM_0001520_ISIC_0027294_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0001614</strong> (ISIC_0027591) | dx=nv | alvo_real=nao_melanoma | predito=melanoma | escore_melanoma=0.4715</p>
+<div class='imgs'>
+<figure><img src='images/FP_HAM_0001614_ISIC_0027591_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FP_HAM_0001614_ISIC_0027591_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FP_HAM_0001614_ISIC_0027591_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0001858</strong> (ISIC_0033235) | dx=bkl | alvo_real=nao_melanoma | predito=melanoma | escore_melanoma=0.8938</p>
+<div class='imgs'>
+<figure><img src='images/FP_HAM_0001858_ISIC_0033235_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FP_HAM_0001858_ISIC_0033235_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FP_HAM_0001858_ISIC_0033235_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0003347</strong> (ISIC_0032416) | dx=nv | alvo_real=nao_melanoma | predito=melanoma | escore_melanoma=0.1515</p>
+<div class='imgs'>
+<figure><img src='images/FP_HAM_0003347_ISIC_0032416_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FP_HAM_0003347_ISIC_0032416_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FP_HAM_0003347_ISIC_0032416_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0003623</strong> (ISIC_0033512) | dx=nv | alvo_real=nao_melanoma | predito=melanoma | escore_melanoma=0.1563</p>
+<div class='imgs'>
+<figure><img src='images/FP_HAM_0003623_ISIC_0033512_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FP_HAM_0003623_ISIC_0033512_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FP_HAM_0003623_ISIC_0033512_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0004033</strong> (ISIC_0027452) | dx=akiec | alvo_real=nao_melanoma | predito=melanoma | escore_melanoma=0.1980</p>
+<div class='imgs'>
+<figure><img src='images/FP_HAM_0004033_ISIC_0027452_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FP_HAM_0004033_ISIC_0027452_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FP_HAM_0004033_ISIC_0027452_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0006108</strong> (ISIC_0024697) | dx=nv | alvo_real=nao_melanoma | predito=melanoma | escore_melanoma=0.6316</p>
+<div class='imgs'>
+<figure><img src='images/FP_HAM_0006108_ISIC_0024697_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FP_HAM_0006108_ISIC_0024697_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FP_HAM_0006108_ISIC_0024697_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<h2>FN (10 casos)</h2>
+<div class='card'>
+<p class='meta'><strong>HAM_0000079</strong> (ISIC_0033752) | dx=mel | alvo_real=melanoma | predito=nao_melanoma | escore_melanoma=0.0003</p>
+<div class='imgs'>
+<figure><img src='images/FN_HAM_0000079_ISIC_0033752_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FN_HAM_0000079_ISIC_0033752_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FN_HAM_0000079_ISIC_0033752_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0000645</strong> (ISIC_0024853) | dx=mel | alvo_real=melanoma | predito=nao_melanoma | escore_melanoma=0.0012</p>
+<div class='imgs'>
+<figure><img src='images/FN_HAM_0000645_ISIC_0024853_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FN_HAM_0000645_ISIC_0024853_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FN_HAM_0000645_ISIC_0024853_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0000706</strong> (ISIC_0032918) | dx=mel | alvo_real=melanoma | predito=nao_melanoma | escore_melanoma=0.0425</p>
+<div class='imgs'>
+<figure><img src='images/FN_HAM_0000706_ISIC_0032918_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FN_HAM_0000706_ISIC_0032918_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FN_HAM_0000706_ISIC_0032918_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0000814</strong> (ISIC_0028109) | dx=mel | alvo_real=melanoma | predito=nao_melanoma | escore_melanoma=0.0000</p>
+<div class='imgs'>
+<figure><img src='images/FN_HAM_0000814_ISIC_0028109_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FN_HAM_0000814_ISIC_0028109_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FN_HAM_0000814_ISIC_0028109_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0001734</strong> (ISIC_0033496) | dx=mel | alvo_real=melanoma | predito=nao_melanoma | escore_melanoma=0.0000</p>
+<div class='imgs'>
+<figure><img src='images/FN_HAM_0001734_ISIC_0033496_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FN_HAM_0001734_ISIC_0033496_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FN_HAM_0001734_ISIC_0033496_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0001811</strong> (ISIC_0028579) | dx=mel | alvo_real=melanoma | predito=nao_melanoma | escore_melanoma=0.0014</p>
+<div class='imgs'>
+<figure><img src='images/FN_HAM_0001811_ISIC_0028579_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FN_HAM_0001811_ISIC_0028579_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FN_HAM_0001811_ISIC_0028579_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0002131</strong> (ISIC_0030995) | dx=mel | alvo_real=melanoma | predito=nao_melanoma | escore_melanoma=0.0002</p>
+<div class='imgs'>
+<figure><img src='images/FN_HAM_0002131_ISIC_0030995_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FN_HAM_0002131_ISIC_0030995_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FN_HAM_0002131_ISIC_0030995_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0005124</strong> (ISIC_0030150) | dx=mel | alvo_real=melanoma | predito=nao_melanoma | escore_melanoma=0.0010</p>
+<div class='imgs'>
+<figure><img src='images/FN_HAM_0005124_ISIC_0030150_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FN_HAM_0005124_ISIC_0030150_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FN_HAM_0005124_ISIC_0030150_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0005581</strong> (ISIC_0033337) | dx=mel | alvo_real=melanoma | predito=nao_melanoma | escore_melanoma=0.0001</p>
+<div class='imgs'>
+<figure><img src='images/FN_HAM_0005581_ISIC_0033337_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FN_HAM_0005581_ISIC_0033337_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FN_HAM_0005581_ISIC_0033337_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+<div class='card'>
+<p class='meta'><strong>HAM_0006004</strong> (ISIC_0027702) | dx=mel | alvo_real=melanoma | predito=nao_melanoma | escore_melanoma=0.0054</p>
+<div class='imgs'>
+<figure><img src='images/FN_HAM_0006004_ISIC_0027702_original.png' alt='original'><figcaption>Imagem original</figcaption></figure>
+<figure><img src='images/FN_HAM_0006004_ISIC_0027702_input.png' alt='input pre-processado'><figcaption>Input pre-processado (CNN)</figcaption></figure>
+<figure><img src='images/FN_HAM_0006004_ISIC_0027702_overlay.png' alt='overlay Grad-CAM'><figcaption>Overlay Grad-CAM</figcaption></figure>
+</div></div>
+</body></html>

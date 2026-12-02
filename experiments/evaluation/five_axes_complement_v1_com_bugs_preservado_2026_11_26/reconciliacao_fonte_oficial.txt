@@ -1,0 +1,19 @@
+Lesões no manifesto de 300: 300
+Lesões estruturalmente disponíveis em S2 (status_s2=='disponivel'): 299
+
+Gemini / diagnostic_abcd: 299/299 com call_status==ok dentre as 300 lesões
+Gemini / diagnostic_menzies: 299/299 com call_status==ok dentre as 300 lesões
+Gemini / diagnostic_spcl: 299/299 com call_status==ok dentre as 300 lesões
+Gemini / summary: 299/299 com call_status==ok dentre as 300 lesões
+GPT / diagnostic_abcd: 299/299 com call_status==ok dentre as 300 lesões
+GPT / diagnostic_menzies: 299/299 com call_status==ok dentre as 300 lesões
+GPT / diagnostic_spcl: 299/299 com call_status==ok dentre as 300 lesões
+GPT / summary: 299/299 com call_status==ok dentre as 300 lesões
+Qwen3-VL / diagnostic_abcd: 299/299 com call_status==ok dentre as 300 lesões
+Qwen3-VL / diagnostic_menzies: 299/299 com call_status==ok dentre as 300 lesões
+Qwen3-VL / diagnostic_spcl: 299/299 com call_status==ok dentre as 300 lesões
+Qwen3-VL / summary: 298/299 com call_status==ok dentre as 300 lesões
+MedGemma / diagnostic_abcd: 273/299 com call_status==ok dentre as 300 lesões
+MedGemma / diagnostic_menzies: 274/299 com call_status==ok dentre as 300 lesões
+MedGemma / diagnostic_spcl: 271/299 com call_status==ok dentre as 300 lesões
+MedGemma / summary: 268/299 com call_status==ok dentre as 300 lesões

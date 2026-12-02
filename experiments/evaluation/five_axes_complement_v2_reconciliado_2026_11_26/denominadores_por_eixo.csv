@@ -1,0 +1,17 @@
+model_real,eixo,n_lesoes_300,n_elegivel_chamada_ok,n_sem_registro_ou_falha_chamada,n_avaliavel,n_nao_avaliavel_apos_elegivel,motivos_nao_avaliavel
+Gemini,abcd_aritmetica,300,299,1,299,0,{}
+Gemini,menzies_classificacao,300,299,1,266,33,{'regra_nao_confirmada': 33}
+Gemini,spcl_classificacao,300,299,1,285,14,{'nao_avaliavel_componentes_insuficientes': 14}
+Gemini,sumarizador_decisao,300,299,1,299,0,{}
+GPT,abcd_aritmetica,300,299,1,299,0,{}
+GPT,menzies_classificacao,300,299,1,206,93,"{'regra_nao_confirmada': 89, 'nao_avaliavel_componentes_insuficientes': 4}"
+GPT,spcl_classificacao,300,299,1,299,0,{}
+GPT,sumarizador_decisao,300,299,1,294,5,{'contrato_ausente_ou_invalido': 5}
+Qwen3-VL,abcd_aritmetica,300,299,1,252,47,"{'nao_avaliavel_componentes_insuficientes': 41, 'nao_avaliavel_escore_final_nao_declarado_ou_ambiguo': 6}"
+Qwen3-VL,menzies_classificacao,300,299,1,114,185,"{'nao_avaliavel_componentes_insuficientes': 163, 'regra_nao_confirmada': 22}"
+Qwen3-VL,spcl_classificacao,300,299,1,215,84,{'nao_avaliavel_componentes_insuficientes': 84}
+Qwen3-VL,sumarizador_decisao,300,298,2,295,3,{'contrato_ausente_ou_invalido': 3}
+MedGemma,abcd_aritmetica,300,294,6,190,104,"{'nao_avaliavel_escore_final_nao_declarado_ou_ambiguo': 55, 'nao_avaliavel_componentes_insuficientes': 49}"
+MedGemma,menzies_classificacao,300,294,6,30,264,"{'nao_avaliavel_componentes_insuficientes': 255, 'regra_nao_confirmada': 9}"
+MedGemma,spcl_classificacao,300,292,8,54,238,{'nao_avaliavel_componentes_insuficientes': 238}
+MedGemma,sumarizador_decisao,300,289,11,109,180,{'contrato_ausente_ou_invalido': 180}

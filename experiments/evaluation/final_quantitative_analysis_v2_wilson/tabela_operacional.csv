@@ -1,0 +1,15 @@
+sistema_condicao,total_manifesto,positivo,negativo,indeterminado,recusa,resposta_invalida,falha_tecnica,ausencia_execucao,mascara_vazia,soma_checagem,soma_bate_total
+CNN S0 (300),300,43,257,0,0,0,0,0,0,300,True
+CNN S0 (3000),3000,404,2596,0,0,0,0,0,0,3000,True
+GPT VLM-direto S0,3000,123,814,2056,0,7,0,0,0,3000,True
+GPT multiagente S0,3000,168,737,2048,0,46,1,0,0,3000,True
+GPT multiagente S1,3000,181,594,2180,0,45,0,0,0,3000,True
+GPT multiagente S2,3000,179,561,2215,0,39,0,0,6,3000,True
+GPT multiagente S2 (300),300,24,56,214,0,5,0,0,1,300,True
+Gemini VLM-direto S0,3000,1201,676,1123,0,0,0,0,0,3000,True
+Gemini multiagente S0,3000,340,1694,966,0,0,0,0,0,3000,True
+Gemini multiagente S1,3000,270,1721,1007,0,0,2,0,0,3000,True
+Gemini multiagente S2,3000,255,1721,1018,0,0,0,0,6,3000,True
+Gemini multiagente S2 (300),300,31,177,91,0,0,0,0,1,300,True
+MedGemma multiagente S2,300,62,28,19,1,180,8,1,1,300,True
+Qwen3-VL multiagente S2,300,28,185,82,0,3,1,0,1,300,True

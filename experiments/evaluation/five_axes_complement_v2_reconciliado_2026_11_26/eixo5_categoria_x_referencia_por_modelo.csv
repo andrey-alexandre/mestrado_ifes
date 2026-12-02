@@ -1,0 +1,17 @@
+model_real,sumarizador_decisao_oficial,n_total,n_binary_target_melanoma,n_binary_target_nao_melanoma,proporcao_observada_melanoma
+Gemini,contrato_ausente_ou_invalido,1,0,1,0.0
+Gemini,indeterminado,91,9,82,0.0989010989010989
+Gemini,melanoma,31,13,18,0.41935483870967744
+Gemini,nao_melanoma,177,3,174,0.01694915254237288
+GPT,contrato_ausente_ou_invalido,6,0,6,0.0
+GPT,indeterminado,214,17,197,0.0794392523364486
+GPT,melanoma,24,7,17,0.2916666666666667
+GPT,nao_melanoma,56,1,55,0.017857142857142856
+Qwen3-VL,contrato_ausente_ou_invalido,5,1,4,0.2
+Qwen3-VL,indeterminado,82,6,76,0.07317073170731707
+Qwen3-VL,melanoma,28,9,19,0.32142857142857145
+Qwen3-VL,nao_melanoma,185,9,176,0.04864864864864865
+MedGemma,contrato_ausente_ou_invalido,191,15,176,0.07853403141361257
+MedGemma,indeterminado,19,1,18,0.05263157894736842
+MedGemma,melanoma,62,7,55,0.11290322580645161
+MedGemma,nao_melanoma,28,2,26,0.07142857142857142

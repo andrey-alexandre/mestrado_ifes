@@ -1,0 +1,13 @@
+model_real,padrao_3_metodos,n_casos,sentido_unanime_quando_aplicavel,concordancia_com_sumarizador_definida,n_sumarizador_concorda,n_sumarizador_diverge,n_sumarizador_nao_extraivel,distribuicao_sumarizador_decisao_oficial
+Gemini,classificacao_nao_extraivel_parcial,47,,False,,,,"{'indeterminado': 18, 'nao_melanoma': 20, 'melanoma': 8, 'contrato_ausente_ou_invalido': 1}"
+Gemini,divergente,2,,False,,,,{'nao_melanoma': 2}
+Gemini,presenca_categoria_intermediaria,182,,False,,,,"{'nao_melanoma': 89, 'indeterminado': 70, 'melanoma': 23}"
+Gemini,unanimidade_binaria,67,negativo,True,66,1,0,"{'nao_melanoma': 66, 'indeterminado': 1}"
+Gemini,unanimidade_intermediaria,2,intermediario,True,2,0,0,{'indeterminado': 2}
+GPT,classificacao_nao_extraivel_parcial,94,,False,,,,"{'indeterminado': 76, 'nao_melanoma': 12, 'contrato_ausente_ou_invalido': 2, 'melanoma': 4}"
+GPT,divergente,1,,False,,,,{'nao_melanoma': 1}
+GPT,presenca_categoria_intermediaria,145,,False,,,,"{'melanoma': 20, 'indeterminado': 116, 'nao_melanoma': 7, 'contrato_ausente_ou_invalido': 2}"
+GPT,unanimidade_binaria,51,negativo,True,36,14,1,"{'nao_melanoma': 36, 'indeterminado': 14, 'contrato_ausente_ou_invalido': 1}"
+GPT,unanimidade_intermediaria,9,intermediario,True,8,0,1,"{'indeterminado': 8, 'contrato_ausente_ou_invalido': 1}"
+Qwen3-VL,classificacao_nao_extraivel_parcial,300,,False,,,,"{'indeterminado': 82, 'nao_melanoma': 185, 'melanoma': 28, 'contrato_ausente_ou_invalido': 5}"
+MedGemma,classificacao_nao_extraivel_parcial,300,,False,,,,"{'contrato_ausente_ou_invalido': 198, 'melanoma': 55, 'nao_melanoma': 28, 'indeterminado': 19}"

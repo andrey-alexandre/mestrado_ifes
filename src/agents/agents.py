@@ -2,6 +2,8 @@
 import json
 import logging
 import os
+import time
+from typing import Optional
 
 import torch
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -15,6 +17,7 @@ from langgraph.graph import StateGraph, START, END
 
 from src.agents.schemas import (
     ABCDDiagnosticAnswer,
+    AgentStatus,
     MenziesDiagnosticAnswer,
     SPCLDiagnosticAnswer,
     SummaryAnswer,
@@ -39,7 +42,63 @@ def _is_gemini(model_name: str) -> bool:
     return model_name.startswith("gemini")
 
 
-def _build_llm(model_name: str, temperature: float):
+CONTENT_NORMALIZATION_VERSION = "content_block_extraction_v1_2026_11_18"
+
+
+def extract_text_from_llm_content(content):
+    """Normaliza o valor devolvido por ``AIMessage.content`` de um LLM
+    LangChain. CORRIGE o bug real encontrado na execução do Gemini
+    (2026-11-18, ver docs/reconstruction/30_real_lesion_evaluation_protocol.md
+    §11): alguns provedores (confirmado: ``ChatGoogleGenerativeAI`` com
+    metadados de "thought signature") devolvem ``.content`` como uma
+    LISTA de blocos (``[{'type': 'text', 'text': '...', 'extras': {...}}]``),
+    não uma string simples -- código anterior assumia sempre string e
+    fazia ``str(lista)`` em algum ponto posterior, o que ESCAPA as
+    quebras de linha REAIS do texto original em `\\n` LITERAL (dois
+    caracteres), corrompendo qualquer extração baseada em regex
+    ancorado em início de linha (`^decisao_final:` com `re.MULTILINE`) --
+    causa raiz confirmada de 100% das falhas de extração de
+    `decisao_final` nas chamadas `vlm_direto`/`summary` do Gemini.
+
+    Aceita:
+      - ``None`` -- devolvido como está (chamador decide o que fazer).
+      - ``str`` -- devolvida IDÊNTICA, sem qualquer transformação (nunca
+        reescreve/normaliza `\\n`/espaços de uma string que já é texto
+        puro -- isso preservaria o comportamento histórico para Ollama,
+        que sempre devolveu string).
+      - ``list`` -- extrai o texto dos blocos do tipo ``"text"`` (dict
+        com ``block["type"] == "text"``) OU blocos que já são strings
+        puras, NA ORDEM ORIGINAL da lista, concatenados SEM separador
+        adicional (cada bloco mantém suas quebras de linha internas
+        intactas -- nunca `str(bloco)`). Blocos de outros tipos
+        (metadados, assinatura/"extras", "thinking", etc.) são
+        DELIBERADAMENTE ignorados -- nunca incluídos no texto, nunca
+        tratados como erro só por existirem.
+      - qualquer outro tipo -- levanta ``TypeError`` explícito. NUNCA
+        stringifica silenciosamente um tipo desconhecido (isso é
+        exatamente o bug que esta função substitui).
+    """
+    if content is None:
+        return None
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts: list[str] = []
+        for block in content:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict):
+                if block.get("type") == "text" and isinstance(block.get("text"), str):
+                    parts.append(block["text"])
+                # outros tipos (thinking/metadata/extras/signature) --
+                # deliberadamente ignorados, nunca incluídos no texto.
+            else:
+                raise TypeError(f"bloco de conteúdo inesperado em .content: {type(block)!r}")
+        return "".join(parts)
+    raise TypeError(f"tipo inesperado devolvido por .content: {type(content)!r}")
+
+
+def _build_llm(model_name: str, temperature: float, timeout_s: Optional[float] = None):
     """Instancia o LLM correto baseado no model_name.
 
     Seleção automática por prefixo/padrão:
@@ -50,26 +109,108 @@ def _build_llm(model_name: str, temperature: float):
     Args:
         model_name: Nome do modelo (e.g. "gpt-4o-mini", "gemini-1.5-pro", "llava:13b").
         temperature: Temperatura de geração.
+        timeout_s: SÓ afeta o ramo Ollama -- passado como
+            ``client_kwargs={"timeout": timeout_s}`` ao `ChatOllama`
+            (chega ao `httpx.Client` subjacente via `ollama.Client`).
+            ``None`` (default) preserva o comportamento histórico EXATO
+            (``timeout=None`` no cliente ``ollama``, sem limite real --
+            nenhum chamador existente que não passe este argumento é
+            afetado). Esse timeout HTTP só pega travamentos reais (nenhum
+            byte recebido dentro da janela) -- para uma geração lenta mas
+            que streama ininterruptamente, use
+            `_invoke_ollama_stream_with_deadline` (abaixo), que aplica um
+            prazo de TOTAL decorrido, não só por leitura. Os dois juntos
+            cobrem os dois casos; nenhum dos dois sozinho é suficiente
+            (ver docs/reconstruction/30_real_lesion_evaluation_protocol.md
+            §9/§10).
 
     Returns:
         Instância de ChatGoogleGenerativeAI, ChatOllama ou ChatOpenAI.
     """
     if _is_ollama(model_name):
-        return ChatOllama(model=model_name)
+        client_kwargs = {"timeout": timeout_s} if timeout_s is not None else {}
+        return ChatOllama(model=model_name, client_kwargs=client_kwargs)
     if _is_gemini(model_name):
         return ChatGoogleGenerativeAI(
             model=model_name,
             temperature=temperature,
-            google_api_key="GOOGLE_API_KEY",
+            google_api_key=os.environ.get("GOOGLE_API_KEY"),
         )
     return ChatOpenAI(
         model=model_name,
         temperature=temperature,
-        openai_api_key="OPENAI_API_KEY",
+        openai_api_key=os.environ.get("OPENAI_API_KEY"),
     )
 
 
-def _invoke(llm, output_format, messages: list, model_name: str):
+class OllamaStreamDeadlineExceeded(Exception):
+    """Levantada por `_invoke_ollama_stream_with_deadline` quando o tempo
+    TOTAL decorrido excede o prazo -- classe PRÓPRIA, não ``TimeoutError``
+    builtin, deliberadamente: desde Python 3.11,
+    ``concurrent.futures.TimeoutError`` é um alias do ``TimeoutError``
+    builtin, então um `raise TimeoutError(...)` aqui seria capturado pelo
+    primeiro ``except concurrent.futures.TimeoutError:`` de
+    `src.multiagent.vlm_direct.call_with_timeout` -- perdendo a mensagem
+    e sendo indistinguível do timeout antigo (`timed_out=True,
+    exception=None`, causa genérica `timeout_excedido_Ns`). Com esta
+    classe própria, `call_with_timeout` cai no ``except Exception as
+    exc:`` genérico, preservando a mensagem real (inclusive quantos
+    chunks chegaram antes do corte) em ``failure_cause``."""
+
+
+def _invoke_ollama_stream_with_deadline(llm, messages: list, timeout_s: float) -> str:
+    """Consome ``llm.stream(messages)`` (NÃO ``.invoke()``) acumulando os
+    chunks recebidos, verificando o tempo TOTAL decorrido a cada chunk.
+
+    Por quê: ``langchain_ollama.ChatOllama._generate`` (usado por
+    ``.invoke()``) sempre passa por ``stream=True`` internamente
+    (``_chat_params``), agregando os chunks por conta própria -- não há
+    como impor um prazo de tempo TOTAL via ``.invoke()`` ou via o
+    parâmetro ``timeout`` do cliente ``ollama`` (que é um timeout POR
+    LEITURA/operação httpx, nunca reiniciado enquanto o modelo continuar
+    produzindo tokens, mesmo que lentamente -- uma geração que nunca para
+    de emitir tokens, só demora >120s no total, NUNCA dispararia esse
+    timeout). Consumindo o stream nós mesmos, podemos checar o relógio a
+    cada chunk e desistir de verdade.
+
+    Quando o total excede ``timeout_s``: fecha explicitamente o gerador
+    (``stream_iter.close()``) -- isso propaga um ``GeneratorExit`` para
+    dentro do gerador de ``langchain_ollama``/``ollama``, que sai do
+    bloco ``with self._client.stream(...) as r:`` (`ollama/_client.py`),
+    fechando de verdade a conexão HTTP/TCP, em vez de só desistir de
+    esperar (como ``concurrent.futures.Future.result(timeout=...)`` faz,
+    que NUNCA fecha a conexão -- ver
+    `src.multiagent.vlm_direct.call_with_timeout`). Levanta
+    `OllamaStreamDeadlineExceeded` nesse caso (não o `TimeoutError`
+    builtin -- ver docstring da classe) -- nunca retorna um texto
+    parcial como se fosse completo.
+
+    Limitação conhecida e documentada: se o modelo travar ANTES de emitir
+    o primeiro chunk (nenhum byte recebido), o relógio desta função nunca
+    chega a ser checado (bloqueado dentro do ``next()`` do gerador) --
+    esse caso específico depende do timeout HTTP por leitura configurado
+    em `_build_llm`'s ``client_kwargs`` (complementar, não substituível
+    por esta função)."""
+    t0 = time.monotonic()
+    stream_iter = iter(llm.stream(messages))
+    chunks: list[str] = []
+    try:
+        for chunk in stream_iter:
+            content = extract_text_from_llm_content(getattr(chunk, "content", None))
+            if content:
+                chunks.append(content)
+            if time.monotonic() - t0 > timeout_s:
+                raise OllamaStreamDeadlineExceeded(
+                    f"deadline_total_excedido_{timeout_s:.0f}s_apos_{len(chunks)}_chunks_recebidos"
+                )
+        return "".join(chunks)
+    finally:
+        close = getattr(stream_iter, "close", None)
+        if close is not None:
+            close()
+
+
+def _invoke(llm, output_format, messages: list, model_name: str, timeout_s: Optional[float] = None):
     """Invoca o LLM com saída estruturada (OpenAI/Gemini) ou texto livre (Ollama).
 
     OpenAI e Gemini suportam with_structured_output() via JSON schema nativo.
@@ -80,11 +221,18 @@ def _invoke(llm, output_format, messages: list, model_name: str):
         output_format: Classe Pydantic do schema esperado.
         messages: Lista de mensagens LangChain (HumanMessage, etc.).
         model_name: Nome do modelo (para distinguir Ollama dos demais).
+        timeout_s: SÓ afeta o ramo Ollama. ``None`` (default) preserva o
+            comportamento histórico EXATO (``llm.invoke(messages).content``,
+            sem prazo real) -- nenhum chamador existente que não passe
+            este argumento é afetado. Quando fornecido, usa
+            `_invoke_ollama_stream_with_deadline` em vez de ``.invoke()``.
 
     Returns:
         Objeto Pydantic (OpenAI/Gemini) ou string (Ollama).
     """
     if _is_ollama(model_name):
+        if timeout_s is not None:
+            return _invoke_ollama_stream_with_deadline(llm, messages, timeout_s)
         return llm.invoke(messages).content
     return llm.with_structured_output(output_format).invoke(messages)
 
@@ -202,16 +350,20 @@ class PrecomputedSegmentationAgent:
 class ABCDDiagnosticAgent:
     """Analisa a lesão pelo algoritmo ABCD de dermoscopia."""
 
-    def __init__(self, model_name: str, output_format, temperature: float = 0.7):
+    def __init__(self, model_name: str, output_format, temperature: float = 0.7, ollama_timeout_s: Optional[float] = None):
         """
         Args:
             model_name: Nome do LLM ("gpt-4o-mini" ou "llava:13b").
             output_format: Classe Pydantic para parse estruturado da saída.
             temperature: Temperatura de geração do LLM.
+            ollama_timeout_s: SÓ afeta modelos Ollama. ``None`` (default)
+                preserva o comportamento histórico (sem prazo real) --
+                nenhum chamador existente que não passe isto é afetado.
         """
         self.model_name = model_name
         self.output_format = output_format
-        self.llm = _build_llm(model_name, temperature)
+        self.ollama_timeout_s = ollama_timeout_s
+        self.llm = _build_llm(model_name, temperature, timeout_s=ollama_timeout_s)
 
     def analyze_lesion(self, state: GraphState) -> dict:
         """Executa a análise ABCD sobre a imagem segmentada.
@@ -264,8 +416,13 @@ class ABCDDiagnosticAgent:
         """
 
         messages = [_image_message(state.seg_image_data, text_prompt)]
-        output = _invoke(self.llm, self.output_format, messages, self.model_name)
-        return {"diagnosis_abcd": output}
+        output = _invoke(self.llm, self.output_format, messages, self.model_name, timeout_s=self.ollama_timeout_s)
+        if output is None:
+            return {
+                "diagnosis_abcd": output,
+                "status_abcd": AgentStatus(status="sem_resposta", causa="desconhecida"),
+            }
+        return {"diagnosis_abcd": output, "status_abcd": AgentStatus(status="ok")}
 
 
 # ──────────────────────────────────────────────
@@ -275,16 +432,20 @@ class ABCDDiagnosticAgent:
 class MenziesDiagnosticAgent:
     """Analisa a lesão pelo Método Menzies de dermoscopia."""
 
-    def __init__(self, model_name: str, output_format, temperature: float = 0.7):
+    def __init__(self, model_name: str, output_format, temperature: float = 0.7, ollama_timeout_s: Optional[float] = None):
         """
         Args:
             model_name: Nome do LLM ("gpt-4o-mini" ou "llava:13b").
             output_format: Classe Pydantic para parse estruturado da saída.
             temperature: Temperatura de geração do LLM.
+            ollama_timeout_s: SÓ afeta modelos Ollama. ``None`` (default)
+                preserva o comportamento histórico (sem prazo real) --
+                nenhum chamador existente que não passe isto é afetado.
         """
         self.model_name = model_name
         self.output_format = output_format
-        self.llm = _build_llm(model_name, temperature)
+        self.ollama_timeout_s = ollama_timeout_s
+        self.llm = _build_llm(model_name, temperature, timeout_s=ollama_timeout_s)
 
     def analyze_lesion(self, state: GraphState) -> dict:
         """Executa a análise pelo Método Menzies sobre a imagem segmentada.
@@ -334,8 +495,13 @@ class MenziesDiagnosticAgent:
       """
 
         messages = [_image_message(state.seg_image_data, text_prompt)]
-        output = _invoke(self.llm, self.output_format, messages, self.model_name)
-        return {"diagnosis_menzies": output}
+        output = _invoke(self.llm, self.output_format, messages, self.model_name, timeout_s=self.ollama_timeout_s)
+        if output is None:
+            return {
+                "diagnosis_menzies": output,
+                "status_menzies": AgentStatus(status="sem_resposta", causa="desconhecida"),
+            }
+        return {"diagnosis_menzies": output, "status_menzies": AgentStatus(status="ok")}
 
 
 # ──────────────────────────────────────────────
@@ -345,16 +511,20 @@ class MenziesDiagnosticAgent:
 class SPCLDiagnosticAgent:
     """Analisa a lesão pela Checklist de Sete Pontos (Seven-Point Checklist)."""
 
-    def __init__(self, model_name: str, output_format, temperature: float = 0.7):
+    def __init__(self, model_name: str, output_format, temperature: float = 0.7, ollama_timeout_s: Optional[float] = None):
         """
         Args:
             model_name: Nome do LLM ("gpt-4o-mini" ou "llava:13b").
             output_format: Classe Pydantic para parse estruturado da saída.
             temperature: Temperatura de geração do LLM.
+            ollama_timeout_s: SÓ afeta modelos Ollama. ``None`` (default)
+                preserva o comportamento histórico (sem prazo real) --
+                nenhum chamador existente que não passe isto é afetado.
         """
         self.model_name = model_name
         self.output_format = output_format
-        self.llm = _build_llm(model_name, temperature)
+        self.ollama_timeout_s = ollama_timeout_s
+        self.llm = _build_llm(model_name, temperature, timeout_s=ollama_timeout_s)
 
     def analyze_lesion(self, state: GraphState) -> dict:
         """Executa a análise SPCL sobre a imagem segmentada.
@@ -400,8 +570,13 @@ class SPCLDiagnosticAgent:
       """
 
         messages = [_image_message(state.seg_image_data, text_prompt)]
-        output = _invoke(self.llm, self.output_format, messages, self.model_name)
-        return {"diagnosis_spcl": output}
+        output = _invoke(self.llm, self.output_format, messages, self.model_name, timeout_s=self.ollama_timeout_s)
+        if output is None:
+            return {
+                "diagnosis_spcl": output,
+                "status_spcl": AgentStatus(status="sem_resposta", causa="desconhecida"),
+            }
+        return {"diagnosis_spcl": output, "status_spcl": AgentStatus(status="ok")}
 
 
 # ──────────────────────────────────────────────
@@ -411,16 +586,20 @@ class SPCLDiagnosticAgent:
 class SummaryAgent:
     """Integra os resultados dos três algoritmos (ABCD, Menzies, SPCL) em parecer final."""
 
-    def __init__(self, model_name: str, output_format, temperature: float = 0.7):
+    def __init__(self, model_name: str, output_format, temperature: float = 0.7, ollama_timeout_s: Optional[float] = None):
         """
         Args:
             model_name: Nome do LLM ("gpt-4o-mini" ou "llava:13b").
             output_format: Classe Pydantic para parse estruturado da saída.
             temperature: Temperatura de geração do LLM.
+            ollama_timeout_s: SÓ afeta modelos Ollama. ``None`` (default)
+                preserva o comportamento histórico (sem prazo real) --
+                nenhum chamador existente que não passe isto é afetado.
         """
         self.model_name = model_name
         self.output_format = output_format
-        self.llm = _build_llm(model_name, temperature)
+        self.ollama_timeout_s = ollama_timeout_s
+        self.llm = _build_llm(model_name, temperature, timeout_s=ollama_timeout_s)
 
     def summarize(self, state: GraphState) -> dict:
         """Consolida os três diagnósticos em um parecer clínico único.
@@ -464,7 +643,7 @@ class SummaryAgent:
       """
 
         messages = [_image_message(state.seg_image_data, text_prompt)]
-        output = _invoke(self.llm, self.output_format, messages, self.model_name)
+        output = _invoke(self.llm, self.output_format, messages, self.model_name, timeout_s=self.ollama_timeout_s)
         return {"validation": output}
 
 
@@ -521,12 +700,21 @@ def build_graph(
 ):
     """Constrói e compila o grafo de agentes LangGraph.
 
-    Fluxo:
+    Fluxo (A36: crítico/RAG removido do fluxo ativo em 2026-11-08 -- ver
+    docs/reconstruction/11_multiagent_flow_documentation.md):
         segmentation → [diagnostic_abcd ‖ diagnostic_menzies ‖ diagnostic_spcl]
-                     → summary → critical_review
+                     → summary → END
 
     Args:
-        retriever: Retriever FAISS com literatura médica.
+        retriever: Mantido na assinatura por compatibilidade com os pontos
+            de entrada existentes (scripts/run_pipeline.py,
+            scripts/run_train.py ainda constroem e passam um retriever
+            FAISS incondicionalmente), mas NÃO é mais usado dentro desta
+            função -- o nó que o consumia (critical_review) não é mais
+            registrado no grafo. Não removido do parâmetro aqui porque
+            isso exigiria também alterar os dois pontos de entrada, uma
+            mudança maior registrada como pendência, não feita nesta
+            entrega.
         model_name: Nome do LLM para os agentes diagnósticos.
         temperature: Temperatura de geração do LLM.
         seg_threshold: Limiar sigmoid para o SegmentationAgent (modo "model").
@@ -569,10 +757,16 @@ def build_graph(
         "summary",
         SummaryAgent(model_name, SummaryAnswer, temperature).summarize,
     )
-    graph.add_node(
-        "critical_review",
-        CriticalReviewAgent(retriever, model_name).validate_diagnosis,
-    )
+    # A36: CriticalReviewAgent (RAG) removido do fluxo ATIVO. A classe em si
+    # (acima, "Agente Crítico (RAG)") NÃO foi apagada -- preservada para
+    # histórico/possível decisão futura. O nó deixou de ser registrado aqui
+    # (não só desconectado por aresta) porque o LangGraph valida, na
+    # compilação, que todo nó registrado via add_node seja alcançável a
+    # partir de START; um nó registrado sem nenhuma aresta de entrada teria
+    # risco real de falhar graph.compile() com um erro de nó inalcançável.
+    # Remover o registro inteiro (em vez de só a aresta) é a forma segura de
+    # "desconectar do caminho ativo" sem arriscar quebrar a compilação na
+    # primeira execução real -- ver docs/reconstruction/11_multiagent_flow_documentation.md.
 
     # Definir conexões do fluxo
     graph.add_edge(START, "segmentation")
@@ -583,7 +777,7 @@ def build_graph(
     graph.add_edge(
         ["diagnostic_abcd", "diagnostic_menzies", "diagnostic_spcl"], "summary"
     )
-    graph.add_edge("summary", "critical_review")
-    graph.add_edge("critical_review", END)
+    # A36: fluxo termina no sumarizador (antes: summary -> critical_review -> END).
+    graph.add_edge("summary", END)
 
     return graph.compile()

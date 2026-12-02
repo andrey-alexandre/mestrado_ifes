@@ -1,0 +1,28 @@
+Lesões no manifesto de 300: 300
+Lesões estruturalmente disponíveis em S2 (status_s2=='disponivel'): 299
+
+--- Cobertura por call_status (preliminar) ---
+Gemini / diagnostic_abcd: 299/299 com call_status==ok dentre as 300 lesões
+Gemini / diagnostic_menzies: 299/299 com call_status==ok dentre as 300 lesões
+Gemini / diagnostic_spcl: 299/299 com call_status==ok dentre as 300 lesões
+Gemini / summary: 299/299 com call_status==ok dentre as 300 lesões
+GPT / diagnostic_abcd: 299/299 com call_status==ok dentre as 300 lesões
+GPT / diagnostic_menzies: 299/299 com call_status==ok dentre as 300 lesões
+GPT / diagnostic_spcl: 299/299 com call_status==ok dentre as 300 lesões
+GPT / summary: 299/299 com call_status==ok dentre as 300 lesões
+Qwen3-VL / diagnostic_abcd: 299/299 com call_status==ok dentre as 300 lesões
+Qwen3-VL / diagnostic_menzies: 299/299 com call_status==ok dentre as 300 lesões
+Qwen3-VL / diagnostic_spcl: 299/299 com call_status==ok dentre as 300 lesões
+Qwen3-VL / summary: 298/299 com call_status==ok dentre as 300 lesões
+MedGemma / diagnostic_abcd: 294/299 com call_status==ok dentre as 300 lesões
+MedGemma / diagnostic_menzies: 294/299 com call_status==ok dentre as 300 lesões
+MedGemma / diagnostic_spcl: 292/299 com call_status==ok dentre as 300 lesões
+MedGemma / summary: 289/299 com call_status==ok dentre as 300 lesões
+
+--- Reconciliação automática contra matrizes_confusao.csv (fechamento oficial) ---
+Gemini (Gemini multiagente S2 (300)): OK -- {'tp': 13, 'tn': 174, 'fp': 18, 'fn': 3, 'n_binary': 208} == oficial.
+GPT (GPT multiagente S2 (300)): OK -- {'tp': 7, 'tn': 55, 'fp': 17, 'fn': 1, 'n_binary': 80} == oficial.
+Qwen3-VL (Qwen3-VL multiagente S2): OK -- {'tp': 9, 'tn': 176, 'fp': 19, 'fn': 9, 'n_binary': 213} == oficial.
+MedGemma (MedGemma multiagente S2): OK -- {'tp': 7, 'tn': 26, 'fp': 55, 'fn': 2, 'n_binary': 90} == oficial.
+
+RECONCILIACAO_GERAL: CONCLUIDA (todos os modelos batem com o fechamento oficial)

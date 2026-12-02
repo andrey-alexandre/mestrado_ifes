@@ -1,0 +1,23 @@
+% Gerado por scripts/export_dissertation_paired_tables.py -- exportacao pura, sem recalculo.
+% Fonte: experiments/evaluation/final_quantitative_analysis_v2_wilson/resultados_completos_nao_arredondados.json
+\begin{table}[ht]
+\centering
+\caption{Diferenças pareadas -- Análise 6 complementar (300 lesões), parte A}
+\begin{tabular}{lcc}
+\toprule
+Par (1º $-$ 2º) & $\Delta$ Acurácia [IC95\%] & $\Delta$ Precisão [IC95\%] \\
+\midrule
+CNN S0 (300) - Gemini multiagente S2 (300) & -1,44 [-6,51; 3,47] & -7,32 [-23,83; 8,33] \\
+CNN S0 (300) - GPT multiagente S2 (300) & 10,00 [0,00 (=0); 20,23] & 13,69 [-3,51; 35,00] \\
+CNN S0 (300) - Qwen3-VL multiagente S2 & -2,35 [-8,21; 3,41] & -4,87 [-20,83; 10,34] \\
+CNN S0 (300) - MedGemma multiagente S2 & 46,67 [34,21; 58,62] & 17,28 [-1,64; 39,03] \\
+Gemini multiagente S2 (300) - GPT multiagente S2 (300) & 6,45 [1,49; 13,21] & 14,55 [2,57; 33,33] \\
+Gemini multiagente S2 (300) - Qwen3-VL multiagente S2 & 1,90 [-1,96; 5,88] & 7,89 [-8,12; 25,00] \\
+Gemini multiagente S2 (300) - MedGemma multiagente S2 & 47,54 [34,72; 60,94] & 26,36 [3,93; 52,24] \\
+GPT multiagente S2 (300) - Qwen3-VL multiagente S2 & -5,00 [-12,73; 1,79] & -13,89 [-40,83; 5,56] \\
+GPT multiagente S2 (300) - MedGemma multiagente S2 & 23,33 [-2,94; 48,39] & 3,18 [-12,50; 22,01] \\
+Qwen3-VL multiagente S2 - MedGemma multiagente S2 & 38,60 [22,73; 53,85] & -0,66 [-18,92; 23,36] \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}\footnotesize (=0) indica limite do IC exatamente igual a zero -- o intervalo INCLUI zero (ausência de evidência de diferença detectável), nunca lido como quase excluindo. † indica valor não nulo que arredondaria para 0,00 em 2 casas decimais; mostrado com 4 casas para preservar o sinal.\end{flushleft}
+\end{table}

@@ -1,0 +1,104 @@
+{
+  "status": "concluido_teste_nao_definitivo",
+  "metadata_csv": "D:/Andrey/Mestrado/dataverse_files/HAM10000_metadata",
+  "target_n": 3000,
+  "seed": 20261106,
+  "population_check": {
+    "ok": true,
+    "missing_lesion_id_rows": [],
+    "conflicting_lesion_id_to_dx": {},
+    "unexpected_dx_values": []
+  },
+  "exclusions": null,
+  "counts_by_category": {
+    "akiec": 228,
+    "bcc": 327,
+    "bkl": 727,
+    "df": 73,
+    "mel": 614,
+    "nv": 5403,
+    "vasc": 98
+  },
+  "n_eligible_total": 7470,
+  "quotas": {
+    "target_n": 3000,
+    "total_eligible": 7470,
+    "n_extra_units_distributed": 4,
+    "calculation_table": [
+      {
+        "category": "akiec",
+        "n_eligible": 228,
+        "exact_quota": 91.56626506024097,
+        "floor": 91,
+        "remainder": 0.5662650602409656,
+        "extra_unit": true,
+        "final_quota": 92
+      },
+      {
+        "category": "bcc",
+        "n_eligible": 327,
+        "exact_quota": 131.32530120481928,
+        "floor": 131,
+        "remainder": 0.32530120481928293,
+        "extra_unit": false,
+        "final_quota": 131
+      },
+      {
+        "category": "bkl",
+        "n_eligible": 727,
+        "exact_quota": 291.96787148594376,
+        "floor": 291,
+        "remainder": 0.9678714859437605,
+        "extra_unit": true,
+        "final_quota": 292
+      },
+      {
+        "category": "df",
+        "n_eligible": 73,
+        "exact_quota": 29.31726907630522,
+        "floor": 29,
+        "remainder": 0.3172690763052195,
+        "extra_unit": false,
+        "final_quota": 29
+      },
+      {
+        "category": "mel",
+        "n_eligible": 614,
+        "exact_quota": 246.58634538152612,
+        "floor": 246,
+        "remainder": 0.5863453815261153,
+        "extra_unit": true,
+        "final_quota": 247
+      },
+      {
+        "category": "nv",
+        "n_eligible": 5403,
+        "exact_quota": 2169.879518072289,
+        "floor": 2169,
+        "remainder": 0.8795180722891018,
+        "extra_unit": true,
+        "final_quota": 2170
+      },
+      {
+        "category": "vasc",
+        "n_eligible": 98,
+        "exact_quota": 39.3574297188755,
+        "floor": 39,
+        "remainder": 0.3574297188755011,
+        "extra_unit": false,
+        "final_quota": 39
+      }
+    ],
+    "final_quotas": {
+      "akiec": 92,
+      "bcc": 131,
+      "bkl": 292,
+      "df": 29,
+      "mel": 247,
+      "nv": 2170,
+      "vasc": 39
+    }
+  },
+  "n_sampled_rows": 3000,
+  "manifest_path": "experiments/sampling/sample_manifest.csv"
+}
