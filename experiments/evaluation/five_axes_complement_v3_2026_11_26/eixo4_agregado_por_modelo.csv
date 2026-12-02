@@ -1,0 +1,17 @@
+model_real,padrao_3_metodos,n_casos,sentido_unanime_quando_aplicavel,concordancia_com_sumarizador_definida,n_sumarizador_concordante,n_sumarizador_decisao_binaria_oposta,n_sumarizador_indeterminado,n_sumarizador_ausente_ou_invalido,distribuicao_sumarizador_decisao_oficial
+Gemini,classificacao_nao_extraivel_parcial,47,,False,,,,,"{'indeterminado': 18, 'nao_melanoma': 20, 'melanoma': 8, 'contrato_ausente_ou_invalido': 1}"
+Gemini,divergente,2,,False,,,,,{'nao_melanoma': 2}
+Gemini,presenca_categoria_intermediaria,182,,False,,,,,"{'nao_melanoma': 89, 'indeterminado': 70, 'melanoma': 23}"
+Gemini,unanimidade_binaria,67,negativo,True,66,0,1,0,"{'nao_melanoma': 66, 'indeterminado': 1}"
+Gemini,unanimidade_intermediaria,2,,False,,,,,{'indeterminado': 2}
+GPT,classificacao_nao_extraivel_parcial,94,,False,,,,,"{'indeterminado': 76, 'nao_melanoma': 12, 'contrato_ausente_ou_invalido': 2, 'melanoma': 4}"
+GPT,divergente,1,,False,,,,,{'nao_melanoma': 1}
+GPT,presenca_categoria_intermediaria,148,,False,,,,,"{'melanoma': 20, 'indeterminado': 118, 'nao_melanoma': 7, 'contrato_ausente_ou_invalido': 3}"
+GPT,unanimidade_binaria,51,negativo,True,36,0,14,1,"{'nao_melanoma': 36, 'indeterminado': 14, 'contrato_ausente_ou_invalido': 1}"
+GPT,unanimidade_intermediaria,6,,False,,,,,{'indeterminado': 6}
+Qwen3-VL,classificacao_nao_extraivel_parcial,212,,False,,,,,"{'nao_melanoma': 131, 'indeterminado': 58, 'melanoma': 20, 'contrato_ausente_ou_invalido': 3}"
+Qwen3-VL,presenca_categoria_intermediaria,48,,False,,,,,"{'indeterminado': 23, 'nao_melanoma': 16, 'melanoma': 8, 'contrato_ausente_ou_invalido': 1}"
+Qwen3-VL,unanimidade_binaria,39,negativo,True,38,0,0,1,"{'nao_melanoma': 38, 'contrato_ausente_ou_invalido': 1}"
+Qwen3-VL,unanimidade_intermediaria,1,,False,,,,,{'indeterminado': 1}
+MedGemma,classificacao_nao_extraivel_parcial,299,,False,,,,,"{'contrato_ausente_ou_invalido': 190, 'melanoma': 62, 'nao_melanoma': 28, 'indeterminado': 19}"
+MedGemma,presenca_categoria_intermediaria,1,,False,,,,,{'contrato_ausente_ou_invalido': 1}
