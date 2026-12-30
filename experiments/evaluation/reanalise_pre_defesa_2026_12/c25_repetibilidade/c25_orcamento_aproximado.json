@@ -1,0 +1,24 @@
+{
+  "chamadas_de_papel_planejadas_antes_de_retentativas": 1200,
+  "formula": "100 lesoes x 3 execucoes x 4 papeis (3 diagnosticos + 1 sintese)",
+  "aviso": "CallRecord nao loga tokens/custo/preco em nenhuma chamada historica -- proxies abaixo sao aproximacoes (latencia e tamanho de texto em caracteres), NAO contagem de token real. Tarifas vigentes do modelo (gemini-3.1-flash-lite) e precos por categoria de token DEVEM ser verificados na preparacao da execucao, nao presumidos aqui.",
+  "proxy_latencia_historica_summary_s2_segundos": {
+    "n_amostras": 2994,
+    "media": 3.2455268867832405,
+    "mediana": 3.0547365624806844,
+    "min": 2.098702291958034,
+    "max": 75.02448725001886
+  },
+  "proxy_tamanho_resposta_historica_summary_s2_caracteres": {
+    "n_amostras": 2994,
+    "media": 2275.1663326653306,
+    "mediana": 2300.0
+  },
+  "campos_a_preencher_pelo_pesquisador_antes_da_api": {
+    "preco_por_1k_tokens_entrada_usd": null,
+    "preco_por_1k_tokens_saida_usd": null,
+    "preco_por_imagem_ou_tokens_de_imagem_usd": null,
+    "politica_de_retentativa_historica_confirmada": null,
+    "identificador_de_modelo_disponivel_atualmente": null
+  }
+}

@@ -1,0 +1,10 @@
+config,n_total,n_positivo,n_positivo_melanoma,n_positivo_nao_melanoma,n_negativo,n_negativo_melanoma,n_negativo_nao_melanoma,n_indeterminado,n_indeterminado_melanoma,n_indeterminado_nao_melanoma,n_recusa,n_recusa_melanoma,n_recusa_nao_melanoma,n_resposta_invalida,n_resposta_invalida_melanoma,n_resposta_invalida_nao_melanoma,n_falha_tecnica,n_falha_tecnica_melanoma,n_falha_tecnica_nao_melanoma,n_ausencia_execucao,n_ausencia_execucao_melanoma,n_ausencia_execucao_nao_melanoma,n_mascara_vazia,n_mascara_vazia_melanoma,n_mascara_vazia_nao_melanoma
+gemini_direto_s0,3000,1201,165,1036,676,35,641,1123,47,1076,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+gemini_multi_s0,3000,340,106,234,1694,50,1644,966,91,875,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+gemini_multi_s1,3000,270,86,184,1721,61,1660,1007,100,907,0,0,0,0,0,0,2,0,2,0,0,0,0,0,0
+gemini_multi_s2,3000,255,83,172,1721,64,1657,1018,100,918,0,0,0,0,0,0,0,0,0,0,0,0,6,0,6
+gpt_direto_s0,3000,123,25,98,814,33,781,2056,187,1869,0,0,0,7,2,5,0,0,0,0,0,0,0,0,0
+gpt_multi_s0,3000,168,39,129,737,11,726,2048,193,1855,0,0,0,46,4,42,1,0,1,0,0,0,0,0,0
+gpt_multi_s1,3000,181,46,135,594,17,577,2180,179,2001,0,0,0,45,5,40,0,0,0,0,0,0,0,0,0
+gpt_multi_s2,3000,179,47,132,561,12,549,2215,184,2031,0,0,0,39,4,35,0,0,0,0,0,0,6,0,6
+cnn_s0_original,3000,404,126,278,2596,121,2475,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

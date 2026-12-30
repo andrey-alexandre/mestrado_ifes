@@ -1,0 +1,23 @@
+{
+  "seed_pcg64": 20261118,
+  "n_melanoma": 50,
+  "n_nao_melanoma": 50,
+  "seats_hamilton_por_dx": {
+    "akiec": 2,
+    "bcc": 2,
+    "bkl": 5,
+    "df": 1,
+    "nv": 39,
+    "vasc": 1
+  },
+  "n_elegiveis_por_dx": {
+    "akiec": 92,
+    "bcc": 130,
+    "bkl": 291,
+    "df": 29,
+    "mel": 247,
+    "nv": 2168,
+    "vasc": 37
+  },
+  "nota": "Amostra enriquecida (nao representa a prevalencia original); probabilidades de inclusao salvas para ponderacao por estrato se necessario."
+}

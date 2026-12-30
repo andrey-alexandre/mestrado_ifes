@@ -1,0 +1,7 @@
+modelo,condicao,n_total_manifesto,n_sem_registro_oficial_abcd,n_cor_extraida_ok,taxa_cor_extraida_ok,cor_valor_medio_quando_extraida,cor_valor_min,cor_valor_max,distribuicao_status_campo_cor
+gemini,s0,3000,0,3000,1.0,2.2666666666666666,1.0,6.0,{'ok': 3000}
+gemini,s1,3000,0,3000,1.0,2.396,1.0,5.0,{'ok': 3000}
+gemini,s2,3000,6,2991,0.997,2.379806084921431,1.0,5.0,"{'formato_nao_reconhecido': 3, 'ok': 2991}"
+gpt,s0,3000,0,2980,0.9933333333333333,3.190268456375839,1.0,6.0,"{'fracao_escala_ou_quociente_ambiguo': 20, 'ok': 2980}"
+gpt,s1,3000,0,2960,0.9866666666666667,3.4297297297297296,1.0,6.0,"{'formato_nao_reconhecido': 1, 'fracao_escala_ou_quociente_ambiguo': 39, 'ok': 2960}"
+gpt,s2,3000,6,2965,0.9883333333333333,3.4499156829679594,1.0,6.0,"{'fracao_escala_ou_quociente_ambiguo': 29, 'ok': 2965}"

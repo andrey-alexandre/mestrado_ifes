@@ -1,0 +1,25 @@
+{
+  "methodology_version": "reanalise_pre_defesa_protocolo_2026_12_f1_primario_cnn_seletiva_ATUALIZADO_2026_12_29_triagem_substitui_diagnostico",
+  "generated_by": "scripts/run_reanalise_pre_defesa_main.py",
+  "n_replicas": 5000,
+  "bootstrap_seed": 42,
+  "min_valid_replicas": 4750,
+  "tiebreak_seed": 20261106,
+  "numpy_version": "2.5.3",
+  "cnn_threshold": 0.08107660710811615,
+  "manifest_path": "C:\\Projetos\\IFES\\mestrado_ifes\\experiments\\sampling\\sample_manifest.csv",
+  "cnn_scores_path": "C:\\Projetos\\IFES\\mestrado_ifes\\experiments\\cnn_baseline\\s0_ham10000_eval\\s0_cnn_scores.csv",
+  "gemini_call_log": "C:\\Projetos\\IFES\\mestrado_ifes\\experiments\\multiagent\\full_scale_matrix\\gemini-3.1-flash-lite\\call_log_main.jsonl",
+  "gemini_reprocessed": "C:\\Projetos\\IFES\\mestrado_ifes\\experiments\\multiagent\\full_scale_matrix\\gemini-3.1-flash-lite\\reprocessing\\call_log_main.decisao_final_reprocessed.jsonl",
+  "gpt_call_log": "C:\\Projetos\\IFES\\mestrado_ifes\\experiments\\multiagent\\full_scale_matrix\\gpt-5.4-nano\\call_log_main.jsonl",
+  "n_lesions_manifest": 3000,
+  "percentile_method": "numpy.percentile(method='linear')",
+  "enquadramento_vinculante_triagem_2026_12_29": true,
+  "mapeamento_triagem": {
+    "positivo_melanoma": "encaminhar",
+    "indeterminado_explicito": "encaminhar",
+    "negativo_nao_melanoma": "nao_encaminhar",
+    "recusa_resposta_invalida_falha_tecnica_ausencia_execucao_mascara_vazia": "sem_decisao_operacional"
+  },
+  "NAO_EXECUTADO_PELO_ASSISTENTE": true
+}

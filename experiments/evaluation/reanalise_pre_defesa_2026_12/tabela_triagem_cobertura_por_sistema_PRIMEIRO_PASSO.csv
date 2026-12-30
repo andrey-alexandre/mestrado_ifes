@@ -1,0 +1,10 @@
+sistema_condicao,n_total_manifesto,n_positivo_melanoma,n_negativo_nao_melanoma,n_indeterminado_explicito,n_recusa,n_resposta_invalida,n_falha_tecnica,n_ausencia_execucao,n_mascara_vazia,n_encaminhados,n_nao_encaminhados,n_sem_decisao_operacional,cobertura_operacional_total,cobertura_operacional_melanoma,cobertura_operacional_nao_melanoma
+gemini_direto_s0,3000,1201,676,1123,0,0,0,0,0,2324,676,0,1.0,1.0,1.0
+gemini_multi_s0,3000,340,1694,966,0,0,0,0,0,1306,1694,0,1.0,1.0,1.0
+gemini_multi_s1,3000,270,1721,1007,0,0,2,0,0,1277,1721,2,0.9993333333333333,1.0,0.9992735197965855
+gemini_multi_s2,3000,255,1721,1018,0,0,0,0,6,1273,1721,6,0.998,1.0,0.9978205593897567
+gpt_direto_s0,3000,123,814,2056,0,7,0,0,0,2179,814,7,0.9976666666666667,0.9919028340080972,0.9981837994914639
+gpt_multi_s0,3000,168,737,2048,0,46,1,0,0,2216,737,47,0.9843333333333333,0.9838056680161943,0.9843806756265892
+gpt_multi_s1,3000,181,594,2180,0,45,0,0,0,2361,594,45,0.985,0.979757085020243,0.9854703959317108
+gpt_multi_s2,3000,179,561,2215,0,39,0,0,6,2394,561,45,0.985,0.9838056680161943,0.9851071558300036
+cnn_s0_original,3000,404,2596,0,0,0,0,0,0,404,2596,0,1.0,1.0,1.0
