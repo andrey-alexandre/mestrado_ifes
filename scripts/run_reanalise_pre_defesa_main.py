@@ -1,21 +1,36 @@
 """Reanálises pré-defesa -- protocolo estatístico aprovado em
-`protocolo_reanalise_pre_defesa.md` (dezembro de 2026).
+`protocolo_reanalise_pre_defesa.md` (dezembro de 2026), com a
+ATUALIZAÇÃO VINCULANTE de 2026-12-29: a TRIAGEM substitui a avaliação
+diagnóstica como comparação principal (prevalece sobre as passagens
+conflitantes do protocolo original -- ver `relatorio_reanalises_pre_
+defesa.md`, seção "Atualização vinculante", para o detalhamento e o
+controle de mudanças frente à entrega anterior).
+
+Mapeamento de triagem (único, vinculante): positivo (melanoma) ->
+encaminhar; indeterminado explícito -> encaminhar; negativo (não
+melanoma) -> não encaminhar. Recusa/resposta inválida/falha técnica/
+ausência de execução/máscara vazia permanecem SEM decisão operacional
+(nunca viram encaminhamento nem não encaminhamento).
 
 Implementa, sobre os artefatos REAIS já existentes (nenhuma chamada nova,
 nenhum retreinamento, nenhuma alteração de checkpoint/limiar/prompt):
 
-  - Comparação principal: Gemini multiagente S2 e GPT multiagente S2,
-    cada um contra a CNN S0 em cobertura equivalente, com seleção própria
-    por distância logit ao limiar (confiança heurística), F1 como
-    métrica primária, bootstrap compartilhado (NumPy PCG64, semente 42,
-    5000 réplicas, estratificado por dx, seleção da CNN recalculada em
-    cada réplica).
-  - H2 (multiagente vs. direto) e H3 (S1/S2 vs. S0), por modelo, sem
-    restringir à interseção binária.
-  - Descritiva complementar S2-S1 por modelo.
-  - Triagem com indeterminado como encaminhamento, nas MESMAS réplicas.
-  - ROC/AUC da CNN e comparação retrospectiva de pontos operacionais do
-    VLM, com denominadores compatíveis.
+  - PRIMEIRO PASSO: tabela de cobertura/composição/triagem por sistema e
+    condição, ANTES de qualquer contraste (ver seção 4 do código).
+  - Comparação principal (triagem): Gemini multiagente S2 e GPT
+    multiagente S2, cada um contra a CNN S0 em COBERTURA OPERACIONAL
+    equivalente (positivo+negativo+indeterminado do VLM, não mais só
+    positivo+negativo), com seleção própria da CNN por distância logit
+    ao limiar, F1 da classe "encaminhar" como métrica primária,
+    bootstrap compartilhado (NumPy PCG64, semente 42, 5000 réplicas,
+    estratificado por dx, seleção da CNN recalculada em cada réplica).
+    A saída positiva original da CNN já corresponde a encaminhamento --
+    nenhuma abstenção artificial é criada quando a cobertura do VLM é
+    100%.
+  - H2 (multiagente vs. direto) e H3 (S1/S2 vs. S0), por modelo, agora
+    também em termos de triagem, sem restringir à interseção.
+  - ROC/AUC da CNN com escores originais e pontos de TRIAGEM dos VLMs
+    (não mais pontos diagnósticos), com denominadores compatíveis.
   - Cobertura, composição e estados operacionais (8 categorias).
 
 ESTE SCRIPT NÃO FOI EXECUTADO por esta entrega (modo de operação vigente:
@@ -60,7 +75,6 @@ from src.evaluation.reanalise_pre_defesa.cnn_confidence import (  # noqa: E402
 )
 from src.evaluation.reanalise_pre_defesa.contrasts import (  # noqa: E402
     compute_point_estimate,
-    extract_binary_f1,
     run_bootstrap_contrast,
     run_bootstrap_paired_difference,
     run_bootstrap_single_config,
@@ -96,7 +110,10 @@ from src.evaluation.stage6_operational_status import (  # noqa: E402
 )
 
 OUTPUT_DIR = REPO_ROOT / "experiments" / "evaluation" / "reanalise_pre_defesa_2026_12"
-METHODOLOGY_VERSION = "reanalise_pre_defesa_protocolo_2026_12_f1_primario_cnn_seletiva"
+METHODOLOGY_VERSION = (
+    "reanalise_pre_defesa_protocolo_2026_12_f1_primario_cnn_seletiva"
+    "_ATUALIZADO_2026_12_29_triagem_substitui_diagnostico"
+)
 
 
 def write_json(path: Path, obj) -> None:
@@ -150,6 +167,22 @@ def main() -> None:
             )
             configs[f"{model_label}_multi_{condition}"] = cond.operational_status_by_lesion
 
+    # CNN em suas decisões ORIGINAIS (limiar congelado, sem a abstenção
+    # seletiva) -- usada na triagem e nas tabelas de cobertura como mais
+    # um "sistema", ao lado dos 8 configs VLM. A saída positiva da CNN
+    # já É a decisão de encaminhar (a CNN nunca produz "indeterminado").
+    cnn_status_original: dict[str, str] = {}
+    for lid in all_lesion_ids:
+        row = cnn_rows.get(lid)
+        if row is None or row.predicted_binary_target is None:
+            cnn_status_original[lid] = "falha_tecnica"
+        elif row.predicted_binary_target == "melanoma":
+            cnn_status_original[lid] = "positivo"
+        else:
+            cnn_status_original[lid] = "negativo"
+    triage_configs = dict(configs)
+    triage_configs["cnn_s0_original"] = cnn_status_original
+
     # -----------------------------------------------------------------
     # 2. Réplicas bootstrap compartilhadas (geradas UMA vez, reutilizadas
     #    por todos os contrastes do manifesto de 3.000 -- protocolo 8.1)
@@ -182,9 +215,10 @@ def main() -> None:
 
     # -----------------------------------------------------------------
     # 4. Cobertura/composição/estados operacionais por sistema-condição
+    #    (inclui a CNN original como mais uma linha)
     # -----------------------------------------------------------------
     operational_rows = []
-    for label, status_map in configs.items():
+    for label, status_map in triage_configs.items():
         counts = {s: 0 for s in ALL_OPERATIONAL_STATUSES}
         counts_mel = {s: 0 for s in ALL_OPERATIONAL_STATUSES}
         counts_nmel = {s: 0 for s in ALL_OPERATIONAL_STATUSES}
@@ -205,7 +239,41 @@ def main() -> None:
     write_csv(OUTPUT_DIR / "tabela_estados_operacionais.csv", operational_rows)
 
     # -----------------------------------------------------------------
-    # 5. Contraste principal: {gemini,gpt}_multi_s2 vs CNN seletiva
+    # 4b. PRIMEIRO PASSO (atualização vinculante 2026-12-29): tabela de
+    #     cobertura/triagem por sistema e condição, ANTES de recalcular
+    #     qualquer contraste. Os indeterminados agora integram a
+    #     cobertura operacional -- esta tabela NÃO reutiliza os antigos
+    #     percentuais de cobertura binária diagnóstica.
+    # -----------------------------------------------------------------
+    primeiro_passo_rows = []
+    for label, status_map in triage_configs.items():
+        ind = compute_triage_indicators(all_lesion_ids, status_map, real_by_lesion)
+        primeiro_passo_rows.append({
+            "sistema_condicao": label,
+            "n_total_manifesto": ind.n_total,
+            "n_positivo_melanoma": sum(1 for lid in all_lesion_ids if status_map.get(lid) == "positivo"),
+            "n_negativo_nao_melanoma": sum(1 for lid in all_lesion_ids if status_map.get(lid) == "negativo"),
+            "n_indeterminado_explicito": sum(1 for lid in all_lesion_ids if status_map.get(lid) == "indeterminado"),
+            "n_recusa": sum(1 for lid in all_lesion_ids if status_map.get(lid) == "recusa"),
+            "n_resposta_invalida": sum(1 for lid in all_lesion_ids if status_map.get(lid) == "resposta_invalida"),
+            "n_falha_tecnica": sum(1 for lid in all_lesion_ids if status_map.get(lid) == "falha_tecnica"),
+            "n_ausencia_execucao": sum(1 for lid in all_lesion_ids if status_map.get(lid) == "ausencia_execucao"),
+            "n_mascara_vazia": sum(1 for lid in all_lesion_ids if status_map.get(lid) == "mascara_vazia"),
+            "n_encaminhados": ind.n_encaminhados,
+            "n_nao_encaminhados": ind.n_nao_encaminhados,
+            "n_sem_decisao_operacional": ind.n_sem_decisao,
+            "cobertura_operacional_total": ind.coverage_operational,
+            "cobertura_operacional_melanoma": ind.coverage_operational_melanoma,
+            "cobertura_operacional_nao_melanoma": ind.coverage_operational_nao_melanoma,
+        })
+    write_csv(OUTPUT_DIR / "tabela_triagem_cobertura_por_sistema_PRIMEIRO_PASSO.csv", primeiro_passo_rows)
+
+    # -----------------------------------------------------------------
+    # 5. Contraste principal (TRIAGEM, atualização vinculante 2026-12-29):
+    #    {gemini,gpt}_multi_s2 vs CNN em cobertura OPERACIONAL equivalente.
+    #    VP = melanoma encaminhado; FN = melanoma não encaminhado;
+    #    FP = não melanoma encaminhado; VN = não melanoma não encaminhado.
+    #    Estas células descrevem a triagem, não confirmação diagnóstica.
     # -----------------------------------------------------------------
     principal_rows = []
     for model_label in ("gemini", "gpt"):
@@ -214,19 +282,31 @@ def main() -> None:
         point = compute_point_estimate(all_lesion_ids, vlm_status, cnn_rows, tiebreak, real_by_lesion)
         boot = run_bootstrap_contrast(replicas, vlm_status, cnn_rows, tiebreak, real_by_lesion)
         principal_rows.append({
-            "contraste": f"{vlm_label}_vs_cnn_s0_seletiva",
-            "k_cobertura_binaria_vlm": point.k,
+            "contraste": f"{vlm_label}_vs_cnn_s0_seletiva_triagem",
+            "k_cobertura_operacional_vlm": point.k,
             "cnn_selecao_viavel": point.cnn_feasible,
             "cnn_selecao_motivo_inviabilidade": point.cnn_infeasible_reason,
-            "f1_vlm": point.vlm_metrics.f1,
-            "f1_cnn": point.cnn_metrics.f1 if point.cnn_metrics else None,
+            "vp_melanoma_encaminhado_vlm": point.vlm_counts.tp,
+            "fn_melanoma_nao_encaminhado_vlm": point.vlm_counts.fn,
+            "fp_nao_melanoma_encaminhado_vlm": point.vlm_counts.fp,
+            "vn_nao_melanoma_nao_encaminhado_vlm": point.vlm_counts.tn,
+            "vp_melanoma_encaminhado_cnn": point.cnn_counts.tp if point.cnn_counts else None,
+            "fn_melanoma_nao_encaminhado_cnn": point.cnn_counts.fn if point.cnn_counts else None,
+            "fp_nao_melanoma_encaminhado_cnn": point.cnn_counts.fp if point.cnn_counts else None,
+            "vn_nao_melanoma_nao_encaminhado_cnn": point.cnn_counts.tn if point.cnn_counts else None,
+            "f1_triagem_vlm": point.vlm_metrics.f1,
+            "f1_triagem_cnn": point.cnn_metrics.f1 if point.cnn_metrics else None,
             "diferenca_f1_vlm_menos_cnn": point.difference_f1,
-            "sensibilidade_vlm": point.vlm_metrics.sensitivity,
-            "sensibilidade_cnn": point.cnn_metrics.sensitivity if point.cnn_metrics else None,
-            "especificidade_vlm": point.vlm_metrics.specificity,
-            "especificidade_cnn": point.cnn_metrics.specificity if point.cnn_metrics else None,
-            "ba_vlm": point.vlm_metrics.balanced_accuracy,
-            "ba_cnn": point.cnn_metrics.balanced_accuracy if point.cnn_metrics else None,
+            "sensibilidade_triagem_vlm": point.vlm_metrics.sensitivity,
+            "sensibilidade_triagem_cnn": point.cnn_metrics.sensitivity if point.cnn_metrics else None,
+            "especificidade_triagem_vlm": point.vlm_metrics.specificity,
+            "especificidade_triagem_cnn": point.cnn_metrics.specificity if point.cnn_metrics else None,
+            "precisao_triagem_vlm": point.vlm_metrics.precision,
+            "precisao_triagem_cnn": point.cnn_metrics.precision if point.cnn_metrics else None,
+            "acuracia_triagem_vlm": point.vlm_metrics.accuracy,
+            "acuracia_triagem_cnn": point.cnn_metrics.accuracy if point.cnn_metrics else None,
+            "ba_triagem_vlm": point.vlm_metrics.balanced_accuracy,
+            "ba_triagem_cnn": point.cnn_metrics.balanced_accuracy if point.cnn_metrics else None,
             "n_replicas_validas": boot.n_replicas_valid,
             "n_replicas_total": boot.n_replicas_total,
             "replicas_minimas_exigidas": boot.min_required,
@@ -244,7 +324,9 @@ def main() -> None:
 
     # -----------------------------------------------------------------
     # 6. H2 (multiagente S0 vs direto S0) e H3 (S1-S0, S2-S0), por modelo
-    #    -- sem CNN, sem restringir à interseção (protocolo 8.1)
+    #    -- agora em termos de TRIAGEM, sem CNN, sem restringir à
+    #    interseção (cada configuração em suas próprias ocorrências
+    #    operacionais).
     # -----------------------------------------------------------------
     h2_h3_rows = []
     for model_label in ("gemini", "gpt"):
@@ -256,43 +338,32 @@ def main() -> None:
         ]
         for hyp_label, label_a, label_b in pairs:
             status_a, status_b = configs[label_a], configs[label_b]
-            point_a = compute_point_estimate(all_lesion_ids, status_a, cnn_rows, tiebreak, real_by_lesion)
-            point_b = compute_point_estimate(all_lesion_ids, status_b, cnn_rows, tiebreak, real_by_lesion)
-            diff = run_bootstrap_paired_difference(replicas, status_a, status_b, real_by_lesion, extract_binary_f1)
+            ind_a = compute_triage_indicators(all_lesion_ids, status_a, real_by_lesion)
+            ind_b = compute_triage_indicators(all_lesion_ids, status_b, real_by_lesion)
+            diff = run_bootstrap_paired_difference(replicas, status_a, status_b, real_by_lesion, extract_triage_f1)
             h2_h3_rows.append({
                 "modelo": model_label, "hipotese": hyp_label,
                 "config_a": label_a, "config_b": label_b,
-                "k_a": point_a.k, "k_b": point_b.k,
-                "f1_a": point_a.vlm_metrics.f1, "f1_b": point_b.vlm_metrics.f1,
+                "k_operacional_a": ind_a.n_operational_valid, "k_operacional_b": ind_b.n_operational_valid,
+                "f1_triagem_a": ind_a.metric_set.f1, "f1_triagem_b": ind_b.metric_set.f1,
                 "diferenca_f1_a_menos_b": (
-                    point_a.vlm_metrics.f1 - point_b.vlm_metrics.f1
-                    if point_a.vlm_metrics.f1 is not None and point_b.vlm_metrics.f1 is not None
+                    ind_a.metric_set.f1 - ind_b.metric_set.f1
+                    if ind_a.metric_set.f1 is not None and ind_b.metric_set.f1 is not None
                     else None
                 ),
                 "n_replicas_validas": diff.n_replicas_valid,
                 "ic95_diferenca_bilateral": diff.ci95_bilateral,
                 "limite_inferior_unilateral_95": diff.lower95_unilateral,
-                "cobertura_binaria_a": point_a.k / len(all_lesion_ids),
-                "cobertura_binaria_b": point_b.k / len(all_lesion_ids),
+                "cobertura_operacional_a": ind_a.coverage_operational,
+                "cobertura_operacional_b": ind_b.coverage_operational,
             })
     write_csv(OUTPUT_DIR / "tabela_h2_h3_descritiva.csv", h2_h3_rows)
 
     # -----------------------------------------------------------------
-    # 7. Triagem (indeterminado = encaminhar), por sistema/condição,
-    #    incluindo a CNN em suas decisões ORIGINAIS (não a seletiva)
+    # 7. Métricas de triagem por sistema/condição (F1/BA/etc. com IC
+    #    bootstrap), incluindo a CNN original -- complementa (não repete)
+    #    a tabela de cobertura do passo 4b.
     # -----------------------------------------------------------------
-    cnn_status_original: dict[str, str] = {}
-    for lid in all_lesion_ids:
-        row = cnn_rows.get(lid)
-        if row is None or row.predicted_binary_target is None:
-            cnn_status_original[lid] = "falha_tecnica"
-        elif row.predicted_binary_target == "melanoma":
-            cnn_status_original[lid] = "positivo"
-        else:
-            cnn_status_original[lid] = "negativo"
-    triage_configs = dict(configs)
-    triage_configs["cnn_s0_original"] = cnn_status_original
-
     triage_rows = []
     for label, status_map in triage_configs.items():
         ind = compute_triage_indicators(all_lesion_ids, status_map, real_by_lesion)
@@ -408,6 +479,13 @@ def main() -> None:
         "gpt_call_log": str(GPT_CALL_LOG),
         "n_lesions_manifest": len(all_lesion_ids),
         "percentile_method": "numpy.percentile(method='linear')",
+        "enquadramento_vinculante_triagem_2026_12_29": True,
+        "mapeamento_triagem": {
+            "positivo_melanoma": "encaminhar",
+            "indeterminado_explicito": "encaminhar",
+            "negativo_nao_melanoma": "nao_encaminhar",
+            "recusa_resposta_invalida_falha_tecnica_ausencia_execucao_mascara_vazia": "sem_decisao_operacional",
+        },
         "NAO_EXECUTADO_PELO_ASSISTENTE": True,
     })
 

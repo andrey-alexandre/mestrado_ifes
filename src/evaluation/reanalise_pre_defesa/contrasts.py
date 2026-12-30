@@ -1,9 +1,31 @@
-"""Motor dos contrastes do protocolo (seções 4.2, 6, 8): combina seleção
-da CNN em cobertura equivalente, métricas (F1 primário) e bootstrap
-compartilhado. Usado tanto para a estimativa pontual (amostra observada)
-quanto para cada réplica bootstrap -- a MESMA lógica de seleção/métrica,
-só mudando a lista de IDs (universo observado, sem repetição, vs. uma
-réplica, com repetição).
+"""Motor dos contrastes do protocolo -- ATUALIZADO (2026-12-29) pelo
+enquadramento vinculante de triagem, que PASSA A SER a comparação
+principal (prevalece sobre a formulação anterior, puramente
+diagnóstica, do protocolo_reanalise_pre_defesa.md original).
+
+Mapeamento de triagem, único e vinculante:
+  melanoma (positivo) -> encaminhar
+  indeterminado explícito -> encaminhar
+  não melanoma (negativo) -> não encaminhar
+Estados sem decisão operacional (recusa, resposta inválida, falha
+técnica, ausência de execução, máscara vazia) NUNCA entram como
+encaminhamento nem como não encaminhamento -- ver
+`src.evaluation.reanalise_pre_defesa.triage.triage_decision` (fonte
+única desta regra, reutilizada aqui, nunca reimplementada em paralelo).
+
+A cobertura-alvo da seleção da CNN agora é a COBERTURA OPERACIONAL do
+VLM (positivo + negativo + indeterminado), não mais só a cobertura
+binária diagnóstica (positivo + negativo). Se a cobertura operacional
+for 100% do universo, a seleção da CNN abrange todas as suas ocorrências
+elegíveis -- nenhuma abstenção artificial é criada para igualar um
+número menor. O limiar/checkpoint da CNN permanecem os originais; a
+saída positiva da CNN (``predicted_binary_target == "melanoma"``)
+corresponde diretamente a encaminhamento (a CNN nunca produz
+"indeterminado").
+
+As células VP/FN/FP/VN descritas aqui são de TRIAGEM (melanoma
+encaminhado/não encaminhado; não-melanoma encaminhado/não encaminhado),
+nunca confirmação diagnóstica.
 """
 from __future__ import annotations
 
@@ -28,15 +50,48 @@ from src.evaluation.reanalise_pre_defesa.selection import (
     select_top_k_occurrences_in_replica,
     select_top_k_observed,
 )
+from src.evaluation.reanalise_pre_defesa.triage import (
+    ENCAMINHAR,
+    SEM_DECISAO_OPERACIONAL,
+    triage_decision,
+)
 from src.evaluation.stage6_operational_status import OP_NEGATIVO, OP_POSITIVO
 
 
-def vlm_decisions_in_ids(
+def vlm_triage_decisions_in_ids(
     lesion_ids: list[str], operational_status_by_lesion: dict[str, str],
 ) -> list[tuple[str, str]]:
-    """``lesion_ids`` pode ter repetição (ocorrências de uma réplica
-    bootstrap) ou ser único (amostra observada) -- cada ocorrência conta
-    independentemente, sem deduplicar."""
+    """Decisões OPERACIONAIS de triagem (não mais só positivo/negativo
+    diagnóstico): para cada ocorrência em ``lesion_ids`` (pode repetir --
+    réplica bootstrap -- ou ser único -- amostra observada), devolve
+    ``(lesion_id, "melanoma")`` quando a decisão de triagem é ENCAMINHAR
+    (positivo OU indeterminado explícito) e ``(lesion_id, "nao_melanoma")``
+    quando é NÃO ENCAMINHAR (negativo). Ocorrências sem decisão
+    operacional (recusa/inválida/falha/ausência/máscara vazia) são
+    excluídas -- nunca contam como encaminhamento nem como não
+    encaminhamento. As strings "melanoma"/"nao_melanoma" aqui denotam
+    SEMPRE a decisão de encaminhar/não encaminhar (reaproveitando o
+    vocabulário de `compute_binary_counts`), nunca uma confirmação
+    diagnóstica -- ver docstring do módulo."""
+    decisions: list[tuple[str, str]] = []
+    for lid in lesion_ids:
+        status = operational_status_by_lesion.get(lid)
+        decision = triage_decision(status) if status is not None else SEM_DECISAO_OPERACIONAL
+        if decision == SEM_DECISAO_OPERACIONAL:
+            continue
+        decisions.append((lid, MELANOMA if decision == ENCAMINHAR else NAO_MELANOMA))
+    return decisions
+
+
+def vlm_diagnostic_binary_decisions_in_ids_secondary(
+    lesion_ids: list[str], operational_status_by_lesion: dict[str, str],
+) -> list[tuple[str, str]]:
+    """SECUNDÁRIO/LEGADO -- preservado só para referência/comparação
+    documental (ex.: seção "controle de mudanças" do relatório), NUNCA
+    usado pela comparação principal após a atualização de 2026-12-29.
+    Positivo/negativo apenas (exclui indeterminado), a definição anterior
+    de ``vlm_decisions_in_ids``. Não alimenta nenhum bootstrap/contraste
+    principal deste módulo."""
     decisions: list[tuple[str, str]] = []
     for lid in lesion_ids:
         status = operational_status_by_lesion.get(lid)
@@ -49,14 +104,14 @@ def vlm_decisions_in_ids(
 
 @dataclass
 class ContrastPointEstimate:
-    k: int
-    vlm_counts: BinaryCounts
+    k: int  # cobertura OPERACIONAL do VLM (positivo+negativo+indeterminado)
+    vlm_counts: BinaryCounts  # células de TRIAGEM: tp=melanoma encaminhado, fn=melanoma nao encaminhado, fp=nao_melanoma encaminhado, tn=nao_melanoma nao encaminhado
     vlm_metrics: MetricSet
     cnn_feasible: bool
     cnn_infeasible_reason: Optional[str]
-    cnn_counts: Optional[BinaryCounts]
+    cnn_counts: Optional[BinaryCounts]  # mesmas células de triagem, para a CNN selecionada
     cnn_metrics: Optional[MetricSet]
-    difference_f1: Optional[float]  # vlm.f1 - cnn.f1, só se ambos definidos
+    difference_f1: Optional[float]  # vlm.f1 - cnn.f1, só se ambos definidos (F1 da classe "encaminhar")
 
 
 def compute_point_estimate(
@@ -66,7 +121,13 @@ def compute_point_estimate(
     tiebreak: dict[str, int],
     real_by_lesion: dict[str, str],
 ) -> ContrastPointEstimate:
-    vlm_decisions = vlm_decisions_in_ids(universe_ids, vlm_status)
+    """Comparação principal (triagem): k = cobertura OPERACIONAL do VLM
+    (não mais só cobertura binária diagnóstica). A CNN seleciona as k
+    ocorrências de maior confiança (mesma regra aprovada), e sua saída
+    positiva/negativa já representa diretamente encaminhar/não
+    encaminhar -- nenhuma conversão adicional é necessária do lado da
+    CNN."""
+    vlm_decisions = vlm_triage_decisions_in_ids(universe_ids, vlm_status)
     k = len(vlm_decisions)
     vlm_counts = compute_binary_counts(vlm_decisions, real_by_lesion)
     vlm_metrics = compute_metric_set(vlm_counts)
@@ -98,20 +159,15 @@ def compute_point_estimate(
 
 # ---------------------------------------------------------------------------
 # Motor genérico, reutilizado por H2/H3 (duas configurações completas,
-# cada uma em suas próprias ocorrências binárias -- protocolo seção 8.1,
-# "sem igualar artificialmente as coberturas") e pela triagem (seção 9) --
-# a MESMA máquina de réplicas compartilhadas, parametrizada por um
-# extrator de métrica (``MetricExtractor``) em vez de reimplementar o
-# laço de réplicas para cada métrica/contraste.
+# cada uma em suas próprias ocorrências operacionais -- "sem igualar
+# artificialmente as coberturas") -- a MESMA máquina de réplicas
+# compartilhadas, parametrizada por um extrator de métrica
+# (``MetricExtractor``). Desde 2026-12-29, o extrator padrão para H2/H3
+# é `src.evaluation.reanalise_pre_defesa.triage.extract_triage_f1`
+# (triagem), não mais um extrator diagnóstico binário separado definido
+# aqui -- ver nota de migração no relatório.
 # ---------------------------------------------------------------------------
 MetricExtractor = Callable[[list[str], dict[str, str], dict[str, str]], Optional[float]]
-
-
-def extract_binary_f1(
-    universe_ids: list[str], status_by_lesion: dict[str, str], real_by_lesion: dict[str, str],
-) -> Optional[float]:
-    decisions = vlm_decisions_in_ids(universe_ids, status_by_lesion)
-    return compute_metric_set(compute_binary_counts(decisions, real_by_lesion)).f1
 
 
 @dataclass
@@ -157,9 +213,9 @@ def run_bootstrap_paired_difference(
     metric_extractor: MetricExtractor,
 ) -> GenericPairedDifferenceBootstrapResult:
     """Diferença A - B em CADA réplica compartilhada, cada configuração
-    em suas próprias ocorrências binárias dessa réplica (sem interseção
-    nem cobertura igualada). Réplica inválida quando A ou B é indefinida
-    nela."""
+    em suas próprias ocorrências operacionais dessa réplica (sem
+    interseção nem cobertura igualada). Réplica inválida quando A ou B é
+    indefinida nela."""
     diffs: list[float] = []
     for r in replicas:
         a = metric_extractor(r, status_a, real_by_lesion)
@@ -195,10 +251,11 @@ def run_bootstrap_contrast(
     real_by_lesion: dict[str, str],
 ) -> BootstrapContrastResult:
     """Recalcula, em CADA réplica compartilhada: k_b (ocorrências
-    binárias do VLM na réplica), a seleção top-k_b da CNN restrita à
-    réplica, e a diferença F1_vlm - F1_cnn (protocolo seção 8.1). Uma
-    réplica é inválida para um dado valor (VLM, CNN ou diferença) quando
-    o denominador correspondente é indefinido ou a seleção é inviável
+    OPERACIONAIS -- positivo+negativo+indeterminado -- do VLM na
+    réplica), a seleção top-k_b da CNN restrita à réplica, e a diferença
+    F1_vlm - F1_cnn (F1 da classe "encaminhar" de triagem). Uma réplica é
+    inválida para um dado valor (VLM, CNN ou diferença) quando o
+    denominador correspondente é indefinido ou a seleção é inviável
     (k_b maior que o número de ocorrências elegíveis na réplica) --
     nunca substituída por zero."""
     vlm_f1_values: list[float] = []
@@ -207,7 +264,7 @@ def run_bootstrap_contrast(
     infeasible_reasons: dict[str, int] = {}
 
     for replica_ids in replicas:
-        vlm_decisions = vlm_decisions_in_ids(replica_ids, vlm_status)
+        vlm_decisions = vlm_triage_decisions_in_ids(replica_ids, vlm_status)
         k_b = len(vlm_decisions)
         vlm_counts = compute_binary_counts(vlm_decisions, real_by_lesion)
         vlm_metrics = compute_metric_set(vlm_counts)

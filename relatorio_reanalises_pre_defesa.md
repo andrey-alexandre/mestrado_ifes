@@ -1,7 +1,8 @@
 # Relatório das reanálises pré-defesa — implementação
 
-Data: 2026-12-21. Branch: `feature/inspection`. Autor: sessão de Claude
-Code responsável pela frente experimental (chat B do
+Data: 2026-12-21. Atualizado: 2026-12-29 (enquadramento vinculante de
+triagem, seção 0). Branch: `feature/inspection`. Autor: sessão de
+Claude Code responsável pela frente experimental (chat B do
 `Plano_Execucao_Revisao_Pre_Defesa.md`).
 
 **Aviso de execução — leia antes de tudo.** Esta sessão opera sob um modo
@@ -11,6 +12,87 @@ descreve CÓDIGO ESCRITO E REVISADO, NÃO EXECUTADO. Nenhum número,
 tabela ou figura deste relatório é um resultado real — são todos
 espaços reservados/estruturas de saída que os scripts preencherão
 quando você os rodar. Os comandos exatos estão na seção 6.
+
+## 0. Atualização vinculante (2026-12-29) — a triagem substitui a avaliação diagnóstica
+
+**Esta seção prevalece sobre qualquer passagem conflitante do resto do
+documento.** Em 2026-12-29 o planejamento determinou que a TRIAGEM
+passa a ser a comparação principal, substituindo a avaliação
+diagnóstica binária (positivo/negativo) usada na entrega de 2026-12-21.
+Não há mais uma avaliação diagnóstica paralela tratada como principal.
+
+**Mapeamento de triagem (único, vinculante)**: melanoma (positivo) →
+encaminhar; indeterminado explícito → encaminhar; não melanoma
+(negativo) → não encaminhar. Recusa, resposta inválida, falha técnica,
+ausência de execução e máscara vazia permanecem SEM decisão
+operacional — nunca viram encaminhamento nem não encaminhamento. As
+células da matriz de confusão agora descrevem TRIAGEM, não confirmação
+diagnóstica: VP = melanoma encaminhado; FN = melanoma não encaminhado;
+FP = não melanoma encaminhado; VN = não melanoma não encaminhado.
+
+**Cobertura-alvo da seleção da CNN**: passa a ser a cobertura
+OPERACIONAL do VLM (positivo+negativo+indeterminado), não mais só a
+cobertura binária diagnóstica (positivo+negativo). Se a cobertura
+operacional do VLM for 100%, a CNN usa todas as suas ocorrências
+elegíveis — nenhuma abstenção artificial é criada. O limiar/checkpoint
+da CNN continuam os originais; a saída positiva da CNN já É a decisão
+de encaminhar (a CNN nunca produz "indeterminado"), então o lado da CNN
+não precisou de nenhuma lógica nova — só o valor de k mudou de
+significado.
+
+### 0.1 Controle de mudanças — o que foi efetivamente recalculado
+
+Esta não foi uma troca de títulos de tabela. A lógica de seleção da
+CNN e de extração de decisões do VLM foi reescrita em
+`src/evaluation/reanalise_pre_defesa/contrasts.py`:
+
+- `vlm_decisions_in_ids` (antiga, só positivo/negativo) foi
+  **substituída** por `vlm_triage_decisions_in_ids` (positivo E
+  indeterminado → "encaminhar"; negativo → "não encaminhar") como a
+  função que alimenta `compute_point_estimate`/`run_bootstrap_contrast`
+  — ou seja, o próprio contraste principal CNN-vs-VLM. A antiga função
+  foi preservada só como `vlm_diagnostic_binary_decisions_in_ids_secondary`,
+  explicitamente marcada como secundária/legada, **não usada em
+  nenhum contraste principal**.
+- `extract_binary_f1` (função diagnóstica separada usada pelo motor
+  genérico de H2/H3) foi **removida** de `contrasts.py`; H2/H3 agora
+  usam `triage.extract_triage_f1` (mesma função já usada pela triagem
+  desde a entrega anterior) — unificando o critério.
+- O script principal (`scripts/run_reanalise_pre_defesa_main.py`) teve
+  as seções 4-7 reordenadas e reescritas: a construção do status
+  original da CNN e dos `triage_configs` foi antecipada (antes só
+  existia na seção de triagem, agora alimenta também a tabela de
+  estados operacionais e o primeiro passo); H2/H3 passou de
+  `compute_point_estimate` (que embutia, sem necessidade, uma seleção
+  de CNN irrelevante para esse contraste) para
+  `triage.compute_triage_indicators` direto.
+- Nenhum artefato histórico foi tocado; as saídas continuam em
+  `experiments/evaluation/reanalise_pre_defesa_2026_12/` (mesmo
+  diretório — os arquivos CSV/JSON serão sobrescritos com os novos
+  nomes de coluna/semântica na próxima execução, não há execução
+  anterior real para preservar).
+
+### 0.2 Tabelas e conclusões substituídas (nota para o chat D)
+
+**Nenhuma delas continha números reais ainda** (nada foi executado até
+agora) — mas se você (chat D) ou qualquer leitura anterior tiver
+assumido a formulação de 2026-12-21 como a comparação principal,
+substitua pelo seguinte:
+
+| Tabela/conceito anterior (2026-12-21) | Situação agora |
+|---|---|
+| `tabela_contraste_principal.csv` com `k_cobertura_binaria_vlm` e células diagnósticas positivo/negativo | **Substituída.** Mesma tabela, agora `k_cobertura_operacional_vlm` e células de triagem explícitas (`vp_melanoma_encaminhado_*` etc.). |
+| `tabela_h2_h3_descritiva.csv` com F1 diagnóstico (via `compute_point_estimate`/binário) | **Substituída.** Mesmo arquivo, agora F1 de triagem (`f1_triagem_a`/`f1_triagem_b`), cobertura operacional em vez de binária. |
+| Qualquer alegação de "comparação diagnóstica principal" e "triagem como análise complementar" | **Invertida.** A triagem é agora a única comparação principal; não há mais uma visão diagnóstica paralela tratada como tal. |
+| `tabela_triagem.csv`/`tabela_triagem_diferencas.csv` | Mantidas, sem mudança de definição — já eram triagem desde 2026-12-21; agora deixam de ser "complementares" e passam a ser consistentes com a comparação principal. |
+| `tabela_estados_operacionais.csv` | Estendida (nova linha `cnn_s0_original`), não substituída. |
+| ROC/AUC (`roc_auc.json`) | **Sem mudança de lógica** — já usava pontos de triagem do VLM desde a entrega anterior; só a linguagem/comentários foram reforçados. |
+| Nova: `tabela_triagem_cobertura_por_sistema_PRIMEIRO_PASSO.csv` | **Tabela nova**, exigida como primeiro passo antes de qualquer contraste (contagens dos 8 estados + encaminhamentos/não-encaminhamentos + cobertura operacional, por sistema/condição). |
+
+**Nenhuma conclusão científica foi gerada em nenhuma das duas versões**
+(nada executado) — portanto não há conclusão de texto a retratar, só a
+estrutura/definição das tabelas que o chat D deve usar quando os
+números reais chegarem.
 
 ## 1. Inventário e reconciliação (Etapa 1)
 
@@ -69,18 +151,25 @@ modificado; saída em diretório novo
   da stdlib e alimenta a metodologia Wilson/v2, não comparável
   bit-a-bit). Percentis bilaterais (2,5/97,5) e limite unilateral
   (percentil 5), `numpy.percentile(method="linear")`.
-- `contrasts.py` — motor dos contrastes: estimativa pontual + bootstrap
-  para (a) VLM-S2 vs. CNN seletiva (contraste principal, com seleção
-  top-k recalculada em cada réplica) e (b) um motor GENÉRICO
-  (`run_bootstrap_single_config`/`run_bootstrap_paired_difference`,
-  parametrizado por um extrator de métrica) reusado tanto para H2/H3
-  (sem CNN, cada configuração em suas próprias ocorrências, sem
-  interseção) quanto para a triagem (seção seguinte).
-- `triage.py` — indeterminado explícito = encaminhar; negativo = não
-  encaminhar; recusa/inválida/falha/ausência/máscara vazia seguem sem
-  decisão operacional. CNN usa a decisão ORIGINAL (nunca a seletiva) na
-  triagem. Domínio operacional comum só para compatibilizar
-  denominadores entre dois sistemas, nunca a interseção binária.
+- `contrasts.py` — motor dos contrastes. **Atualizado em 2026-12-29**:
+  `vlm_triage_decisions_in_ids` (positivo+indeterminado → encaminhar;
+  negativo → não encaminhar) é agora a função que define o contraste
+  principal CNN-vs-VLM (`compute_point_estimate`/`run_bootstrap_contrast`,
+  k = cobertura OPERACIONAL, não mais só binária). A antiga versão
+  diagnóstica (só positivo/negativo) foi preservada como
+  `vlm_diagnostic_binary_decisions_in_ids_secondary`, explicitamente
+  não usada em nenhum contraste principal. O motor GENÉRICO
+  (`run_bootstrap_single_config`/`run_bootstrap_paired_difference`) é
+  reusado por H2/H3 e pela triagem, ambos agora com o mesmo extrator
+  `triage.extract_triage_f1` — ver seção 0.
+- `triage.py` — fonte única da regra de triagem (`triage_decision`,
+  `ENCAMINHAR`/`NAO_ENCAMINHAR`/`SEM_DECISAO_OPERACIONAL`), importada
+  por `contrasts.py` (nunca duplicada). Indeterminado explícito =
+  encaminhar; negativo = não encaminhar; recusa/inválida/falha/
+  ausência/máscara vazia seguem sem decisão operacional. CNN usa a
+  decisão ORIGINAL (nunca a seletiva) nesta visão por sistema. Domínio
+  operacional comum só para compatibilizar denominadores entre dois
+  sistemas, nunca a interseção binária.
 - `roc.py` — ROC/AUC da CNN por varredura de limiares reais (sem
   scikit-learn, sem `np.trapz`/`np.trapezoid` por causa de instabilidade
   de nome entre versões do NumPy — soma de trapézios manual). Ponto do
@@ -97,25 +186,38 @@ modificado; saída em diretório novo
    cada uma das 8 configurações (Gemini/GPT × direto-S0/multi-S0/S1/S2)
    + escore/confiança/posição de desempate da CNN.
 2. `tabela_estados_operacionais.csv` — os 8 estados, total e por classe,
-   por configuração, com `assert` de que a soma bate com N (o script
-   falha ruidosamente se não bater, em vez de publicar um número errado).
-3. `tabela_contraste_principal.csv` — Gemini-multi-S2 vs. CNN seletiva e
-   GPT-multi-S2 vs. CNN seletiva: F1/sensibilidade/especificidade/BA
-   pontuais, IC95% bilateral de F1 (VLM, CNN e diferença), limite
-   inferior unilateral de 95% da diferença, e um booleano explícito
-   `superioridade_sustentada_vlm` (só True se o limite unilateral for
-   estritamente >0 — nunca interpretado como não-inferioridade).
-4. `tabela_h2_h3_descritiva.csv` — multiagente-vs-direto (H2) e
-   S1-vs-S0/S2-vs-S0 (H3), por modelo, com IC95% bilateral e limite
-   unilateral da diferença F1, sem CNN, sem interseção.
-5. `tabela_triagem.csv` e `tabela_triagem_diferencas.csv` — cobertura
-   operacional, encaminhamentos/N, melanomas encaminhados/N1, F1/BA de
-   triagem, com IC95% bootstrap nas MESMAS réplicas.
-6. `roc_auc.json` + `roc_curva_global_cnn.csv` — AUC global da CNN,
-   ponto do VLM e comparação retrospectiva no domínio operacional
-   compatível, para Gemini e GPT multiagente S2.
-7. `config_protocolo.json` — sementes, versão do NumPy, caminhos de
-   entrada, `"NAO_EXECUTADO_PELO_ASSISTENTE": true`.
+   por configuração **+ linha `cnn_s0_original`**, com `assert` de que a
+   soma bate com N.
+3. **`tabela_triagem_cobertura_por_sistema_PRIMEIRO_PASSO.csv`** (nova,
+   gerada ANTES de qualquer contraste) — total do manifesto, contagens
+   das 3 respostas originais (positivo/negativo/indeterminado), das 5
+   demais categorias sem decisão operacional, encaminhamentos, não
+   encaminhamentos, e cobertura operacional total/por classe, por
+   sistema e condição (ver seção 0).
+4. `tabela_contraste_principal.csv` — Gemini-multi-S2 vs. CNN seletiva e
+   GPT-multi-S2 vs. CNN seletiva **em cobertura OPERACIONAL** (não mais
+   binária): células VP/FN/FP/VN de triagem explícitas para VLM e CNN,
+   F1/sensibilidade/especificidade/precisão/acurácia/BA de triagem,
+   IC95% bilateral (VLM, CNN e diferença), limite inferior unilateral
+   de 95% da diferença, e `superioridade_sustentada_vlm` (só True se o
+   limite unilateral for estritamente >0 — nunca interpretado como
+   não-inferioridade).
+5. `tabela_h2_h3_descritiva.csv` — multiagente-vs-direto (H2) e
+   S1-vs-S0/S2-vs-S0 (H3), por modelo, agora em F1 de triagem, com
+   IC95% bilateral e limite unilateral da diferença, cobertura
+   operacional (não mais binária), sem CNN, sem interseção.
+6. `tabela_triagem.csv` e `tabela_triagem_diferencas.csv` — métricas de
+   triagem (F1/sensibilidade/especificidade/BA com IC95% bootstrap) por
+   sistema/condição e diferenças pareadas no domínio operacional comum
+   — complementam, sem repetir, o primeiro passo (item 3).
+7. `roc_auc.json` + `roc_curva_global_cnn.csv` — AUC global da CNN,
+   ponto de TRIAGEM do VLM e comparação retrospectiva no domínio
+   operacional compatível, para Gemini e GPT multiagente S2 (lógica sem
+   mudança desde 2026-12-21 — já usava triagem).
+8. `config_protocolo.json` — sementes, versão do NumPy, caminhos de
+   entrada, mapeamento de triagem explícito,
+   `"enquadramento_vinculante_triagem_2026_12_29": true`,
+   `"NAO_EXECUTADO_PELO_ASSISTENTE": true`.
 
 ### 2.3 Limitação explícita desta entrega
 
@@ -240,8 +342,8 @@ qualquer integração ao texto da dissertação.
 | C12 (ROC/AUC/pontos operacionais) | Implementado (`roc.py`) — resultados pendentes de execução. |
 | C14 (protocolo publicado vs. prompt) | Já coberto pelo dossiê bibliográfico (§5.4); Tabela 26 esclarecida na seção 3.1 acima. Não resolvido por reexecução — é achado documental. |
 | C15 (contorno vermelho/cor) | Fidelidade do contorno já confirmada pela auditoria anterior; disponibilidade de cor nos pareceres tem script pronto (seção 3.2) — resultado pendente de execução. |
-| C16 (triagem com indeterminado) | Implementado (`triage.py`) — resultados pendentes de execução. |
-| C18 (comparação principal sob abstenção) | Implementado (seleção seletiva da CNN em cobertura equivalente, `contrasts.py`) — resultados pendentes de execução. |
+| C16 (triagem com indeterminado) | Implementado (`triage.py`) — desde 2026-12-29 a triagem É a comparação principal (não mais complementar), ver seção 0. Resultados pendentes de execução. |
+| C18 (comparação principal sob abstenção) | Implementado — seleção da CNN em cobertura OPERACIONAL equivalente (`contrasts.py`, atualizado 2026-12-29). Resultados pendentes de execução. |
 | C19 (avaliação humana/LLM julgador) | **Em espera, não tocado**, conforme instrução. |
 | C22/C23 (discussão/conclusão) | Fora do escopo desta frente (chat D). |
 | C25 (repetibilidade) | Preparação completa (amostra, manifesto, comandos, orçamento aproximado) — **nenhuma chamada feita**; execução aguarda autorização explícita. |
