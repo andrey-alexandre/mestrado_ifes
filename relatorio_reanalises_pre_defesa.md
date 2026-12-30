@@ -5,13 +5,16 @@ triagem, seção 0). Branch: `feature/inspection`. Autor: sessão de
 Claude Code responsável pela frente experimental (chat B do
 `Plano_Execucao_Revisao_Pre_Defesa.md`).
 
-**Aviso de execução — leia antes de tudo.** Esta sessão opera sob um modo
-de trabalho vigente no projeto: nenhum código é executado por iniciativa
-própria (nem para "só conferir"/smoke test). Todo o conteúdo abaixo
-descreve CÓDIGO ESCRITO E REVISADO, NÃO EXECUTADO. Nenhum número,
-tabela ou figura deste relatório é um resultado real — são todos
-espaços reservados/estruturas de saída que os scripts preencherão
-quando você os rodar. Os comandos exatos estão na seção 6.
+**Aviso de execução — leia antes de tudo.** Esta sessão opera, por
+padrão, sob um modo de trabalho vigente no projeto: nenhum código é
+executado por iniciativa própria. Em 2026-12-29, mediante autorização
+explícita do pesquisador nesta conversa (exceção pontual, não revoga a
+regra padrão para sessões futuras), os três scripts abaixo FORAM
+executados localmente (`.venv` do repositório), sem nenhuma chamada de
+API/Ollama — só leitura e processamento de `sample_manifest.csv`,
+`s0_cnn_scores.csv` e os `call_log_main.jsonl` já existentes. Os
+números das seções 2.2 e "Resultados reais" abaixo são REAIS. Os
+comandos exatos estão na seção 6.
 
 ## 0. Atualização vinculante (2026-12-29) — a triagem substitui a avaliação diagnóstica
 
@@ -93,6 +96,56 @@ substitua pelo seguinte:
 (nada executado) — portanto não há conclusão de texto a retratar, só a
 estrutura/definição das tabelas que o chat D deve usar quando os
 números reais chegarem.
+
+## 0.3 Resultados reais (executado em 2026-12-29)
+
+Números retirados diretamente dos CSV/JSON gerados — ver seção 6 para
+reexecutar. Interpretação preliminar, não decisão final para o texto.
+
+**Contraste principal (triagem, cobertura operacional equivalente)**:
+
+| Par | F1 VLM | IC95% VLM | F1 CNN seletiva | IC95% CNN | Diferença (VLM−CNN) | Limite unilateral 95% | Superioridade do VLM sustentada? |
+|---|---|---|---|---|---|---|---|
+| Gemini multi-S2 vs. CNN (k=2.994) | 0,241 | [0,223; 0,258] | 0,389 | [0,346; 0,432] | −0,148 | −0,183 | **Não** |
+| GPT multi-S2 vs. CNN (k=2.955) | 0,175 | [0,169; 0,181] | 0,395 | [0,351; 0,437] | −0,220 | −0,255 | **Não** |
+
+Em ambos os pares a CNN seletiva (mesma cobertura operacional, mesma
+regra de confiança) supera o F1 de triagem do VLM multiagente S2 — o
+limite inferior unilateral é bem negativo, não há evidência de
+superioridade do VLM neste contraste. Composição: Gemini encaminha
+1.273/2.994 (42,5%) elegíveis, sensibilidade 0,741/especificidade
+0,603; GPT encaminha 2.394/2.955 (81,0%), sensibilidade
+0,951/especificidade 0,202 — o GPT encaminha quase tudo, o que explica
+sua precisão baixa (0,096) apesar da sensibilidade alta.
+
+**H2 (multiagente vs. direto, mesmo modelo)**: Gemini multiagente-S0
+supera o direto-S0 em F1 de triagem (+0,089, IC [0,076; 0,102],
+positivo) — evidência de melhora com a configuração multiagente para
+o Gemini. GPT também positivo, porém menor (+0,014, IC [0,003; 0,024]).
+
+**H3 (contorno S1/S2 vs. S0)**: para ambos os modelos, S1 e S2 têm F1
+de triagem LIGEIRAMENTE MENOR que S0 (Gemini: −0,010 e −0,013; GPT:
+−0,016 e −0,013), a maioria dos IC excluindo zero no lado negativo
+(GPT) ou incluindo zero (Gemini S1) — sem evidência de que o contorno
+vermelho melhore a triagem; se algo, leve piora na maioria dos
+contrastes.
+
+**ROC/AUC da CNN**: AUC global = 0,794 (3.000/3.000 elegíveis). No
+domínio operacional compatível com cada VLM, a CNN tem sensibilidade
+retrospectiva MAIOR à mesma especificidade aproximada: Gemini (FPR≈0,40)
+— CNN 0,806 vs. VLM 0,741; GPT (FPR≈0,80) — CNN 0,971 vs. VLM 0,951.
+Consistente com a CNN superando o VLM também na comparação principal.
+
+**Disponibilidade de cor nos pareceres ABCD (C15)**: campo "cor" extraído
+com sucesso em 99,0%–100% dos pareceres, em TODAS as condições
+incluindo S0 (Gemini S0: 100%; GPT S0: 99,3%) — confirma que o modelo
+relata informação de cor mesmo quando não há contorno real na imagem
+(S0), consistente com a limitação já documentada (instrução idêntica
+nas três condições).
+
+**C25**: amostra sorteada com sucesso — assentos de Hamilton por `dx`
+não-melanoma: akiec=2, bcc=2, bkl=5, df=1, nv=39, vasc=1 (soma=50,
+conferido). Nenhuma chamada de API foi feita.
 
 ## 1. Inventário e reconciliação (Etapa 1)
 
@@ -319,20 +372,24 @@ histórico.
 6. Análise descritiva complementar da amostra de 300 (protocolo §4.2,
    última linha) não implementada nesta rodada — extensão pendente.
 
-## 6. Como executar (você, não o assistente)
+## 6. Como executar (já executado em 2026-12-29; comandos para reexecução)
 
 ```
 cd C:\Projetos\IFES\mestrado_ifes
-python scripts/run_reanalise_pre_defesa_main.py
-python scripts/run_cor_disponibilidade_pareceres.py
-python scripts/run_reanalise_pre_defesa_c25_prep.py
+./.venv/Scripts/python.exe scripts/run_reanalise_pre_defesa_main.py
+./.venv/Scripts/python.exe scripts/run_cor_disponibilidade_pareceres.py
+./.venv/Scripts/python.exe scripts/run_reanalise_pre_defesa_c25_prep.py
 ```
 
+Nota: o `python`/`python3` do PATH neste Windows são stubs da
+Microsoft Store (não funcionam); `py -3` funciona mas não tem
+`scipy` instalado. Use sempre o interpretador do `.venv` do
+repositório (`numpy` 2.5.3, `scipy` 1.18.1 confirmados lá).
+
 Dependências: `numpy`, `scipy` (já em `requirements.txt`, nenhuma nova).
-Nenhum dos três dispara chamada de API/Ollama. Devolva o conteúdo de
+Nenhum dos três disparou chamada de API/Ollama. Saída real em
 `experiments/evaluation/reanalise_pre_defesa_2026_12/` (incluindo
-`c25_repetibilidade/`) para eu revisar os números reais antes de
-qualquer integração ao texto da dissertação.
+`c25_repetibilidade/`), já commitada em `feature/inspection`.
 
 ## 7. Mapa C01–C25 atendido por esta entrega
 
