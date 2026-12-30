@@ -1,0 +1,2416 @@
+{
+  "model_name": "gemini-3.1-flash-lite",
+  "n_lesions_in_manifest": 100,
+  "n_planejado_esperado": 400,
+  "reuse": {
+    "model_name": "gemini-3.1-flash-lite",
+    "decision_contract_parser_version_current": "explicit_decision_contract_v1_accented_nao_melanoma_variant_2026_11_14",
+    "n_planned": 400,
+    "n_already_covered_by_existing_output": 397,
+    "n_missing_must_run": 3,
+    "already_covered": [
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000079",
+        "image_id": "ISIC_0033752"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000079",
+        "image_id": "ISIC_0033752"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000079",
+        "image_id": "ISIC_0033752"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000079",
+        "image_id": "ISIC_0033752"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000169",
+        "image_id": "ISIC_0033708"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000169",
+        "image_id": "ISIC_0033708"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000169",
+        "image_id": "ISIC_0033708"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000169",
+        "image_id": "ISIC_0033708"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000201",
+        "image_id": "ISIC_0031408"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000201",
+        "image_id": "ISIC_0031408"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000201",
+        "image_id": "ISIC_0031408"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000201",
+        "image_id": "ISIC_0031408"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000274",
+        "image_id": "ISIC_0031479"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000274",
+        "image_id": "ISIC_0031479"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000274",
+        "image_id": "ISIC_0031479"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000274",
+        "image_id": "ISIC_0031479"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000282",
+        "image_id": "ISIC_0027155"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000282",
+        "image_id": "ISIC_0027155"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000282",
+        "image_id": "ISIC_0027155"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000282",
+        "image_id": "ISIC_0027155"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000330",
+        "image_id": "ISIC_0030824"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000330",
+        "image_id": "ISIC_0030824"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000330",
+        "image_id": "ISIC_0030824"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000330",
+        "image_id": "ISIC_0030824"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000396",
+        "image_id": "ISIC_0029172"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000396",
+        "image_id": "ISIC_0029172"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000396",
+        "image_id": "ISIC_0029172"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000396",
+        "image_id": "ISIC_0029172"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000433",
+        "image_id": "ISIC_0025472"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000433",
+        "image_id": "ISIC_0025472"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000433",
+        "image_id": "ISIC_0025472"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000433",
+        "image_id": "ISIC_0025472"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000534",
+        "image_id": "ISIC_0025235"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000534",
+        "image_id": "ISIC_0025235"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000534",
+        "image_id": "ISIC_0025235"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000534",
+        "image_id": "ISIC_0025235"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000706",
+        "image_id": "ISIC_0032918"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000706",
+        "image_id": "ISIC_0032918"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000706",
+        "image_id": "ISIC_0032918"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000706",
+        "image_id": "ISIC_0032918"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0001607",
+        "image_id": "ISIC_0028508"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0001607",
+        "image_id": "ISIC_0028508"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0001607",
+        "image_id": "ISIC_0028508"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0001607",
+        "image_id": "ISIC_0028508"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0001811",
+        "image_id": "ISIC_0028579"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0001811",
+        "image_id": "ISIC_0028579"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0001811",
+        "image_id": "ISIC_0028579"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0001811",
+        "image_id": "ISIC_0028579"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0001986",
+        "image_id": "ISIC_0025512"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0001986",
+        "image_id": "ISIC_0025512"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0001986",
+        "image_id": "ISIC_0025512"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0001986",
+        "image_id": "ISIC_0025512"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002086",
+        "image_id": "ISIC_0033814"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002086",
+        "image_id": "ISIC_0033814"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002086",
+        "image_id": "ISIC_0033814"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002086",
+        "image_id": "ISIC_0033814"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002235",
+        "image_id": "ISIC_0034222"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002235",
+        "image_id": "ISIC_0034222"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002235",
+        "image_id": "ISIC_0034222"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002235",
+        "image_id": "ISIC_0034222"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002711",
+        "image_id": "ISIC_0031795"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002711",
+        "image_id": "ISIC_0031795"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002711",
+        "image_id": "ISIC_0031795"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002711",
+        "image_id": "ISIC_0031795"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003095",
+        "image_id": "ISIC_0025755"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003095",
+        "image_id": "ISIC_0025755"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003095",
+        "image_id": "ISIC_0025755"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003095",
+        "image_id": "ISIC_0025755"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003172",
+        "image_id": "ISIC_0025832"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003172",
+        "image_id": "ISIC_0025832"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003172",
+        "image_id": "ISIC_0025832"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003172",
+        "image_id": "ISIC_0025832"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003376",
+        "image_id": "ISIC_0025394"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003376",
+        "image_id": "ISIC_0025394"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003376",
+        "image_id": "ISIC_0025394"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003376",
+        "image_id": "ISIC_0025394"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003484",
+        "image_id": "ISIC_0028003"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003484",
+        "image_id": "ISIC_0028003"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003484",
+        "image_id": "ISIC_0028003"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003484",
+        "image_id": "ISIC_0028003"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003509",
+        "image_id": "ISIC_0031778"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003509",
+        "image_id": "ISIC_0031778"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003509",
+        "image_id": "ISIC_0031778"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003509",
+        "image_id": "ISIC_0031778"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003520",
+        "image_id": "ISIC_0026516"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003520",
+        "image_id": "ISIC_0026516"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003520",
+        "image_id": "ISIC_0026516"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003520",
+        "image_id": "ISIC_0026516"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003620",
+        "image_id": "ISIC_0032511"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003620",
+        "image_id": "ISIC_0032511"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003620",
+        "image_id": "ISIC_0032511"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003620",
+        "image_id": "ISIC_0032511"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003679",
+        "image_id": "ISIC_0032840"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003679",
+        "image_id": "ISIC_0032840"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003679",
+        "image_id": "ISIC_0032840"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003679",
+        "image_id": "ISIC_0032840"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003885",
+        "image_id": "ISIC_0027560"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003885",
+        "image_id": "ISIC_0027560"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003885",
+        "image_id": "ISIC_0027560"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003885",
+        "image_id": "ISIC_0027560"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004053",
+        "image_id": "ISIC_0027126"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004053",
+        "image_id": "ISIC_0027126"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004053",
+        "image_id": "ISIC_0027126"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004053",
+        "image_id": "ISIC_0027126"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004109",
+        "image_id": "ISIC_0033773"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004109",
+        "image_id": "ISIC_0033773"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004109",
+        "image_id": "ISIC_0033773"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004109",
+        "image_id": "ISIC_0033773"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004483",
+        "image_id": "ISIC_0027487"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004483",
+        "image_id": "ISIC_0027487"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004483",
+        "image_id": "ISIC_0027487"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004483",
+        "image_id": "ISIC_0027487"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004676",
+        "image_id": "ISIC_0028467"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004676",
+        "image_id": "ISIC_0028467"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004676",
+        "image_id": "ISIC_0028467"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004676",
+        "image_id": "ISIC_0028467"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004687",
+        "image_id": "ISIC_0033754"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004687",
+        "image_id": "ISIC_0033754"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004687",
+        "image_id": "ISIC_0033754"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004687",
+        "image_id": "ISIC_0033754"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004767",
+        "image_id": "ISIC_0028285"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004767",
+        "image_id": "ISIC_0028285"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004767",
+        "image_id": "ISIC_0028285"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004767",
+        "image_id": "ISIC_0028285"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004811",
+        "image_id": "ISIC_0032724"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004811",
+        "image_id": "ISIC_0032724"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004811",
+        "image_id": "ISIC_0032724"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004811",
+        "image_id": "ISIC_0032724"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004979",
+        "image_id": "ISIC_0026596"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004979",
+        "image_id": "ISIC_0026596"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004979",
+        "image_id": "ISIC_0026596"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004979",
+        "image_id": "ISIC_0026596"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005010",
+        "image_id": "ISIC_0033962"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005010",
+        "image_id": "ISIC_0033962"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005010",
+        "image_id": "ISIC_0033962"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005010",
+        "image_id": "ISIC_0033962"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005061",
+        "image_id": "ISIC_0032466"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005061",
+        "image_id": "ISIC_0032466"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005061",
+        "image_id": "ISIC_0032466"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005061",
+        "image_id": "ISIC_0032466"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005280",
+        "image_id": "ISIC_0033595"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005280",
+        "image_id": "ISIC_0033595"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005280",
+        "image_id": "ISIC_0033595"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005280",
+        "image_id": "ISIC_0033595"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005328",
+        "image_id": "ISIC_0028969"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005328",
+        "image_id": "ISIC_0028969"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005328",
+        "image_id": "ISIC_0028969"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005328",
+        "image_id": "ISIC_0028969"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005400",
+        "image_id": "ISIC_0029363"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005400",
+        "image_id": "ISIC_0029363"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005400",
+        "image_id": "ISIC_0029363"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005400",
+        "image_id": "ISIC_0029363"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005927",
+        "image_id": "ISIC_0028173"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005927",
+        "image_id": "ISIC_0028173"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005927",
+        "image_id": "ISIC_0028173"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005927",
+        "image_id": "ISIC_0028173"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0006061",
+        "image_id": "ISIC_0027179"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0006061",
+        "image_id": "ISIC_0027179"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0006061",
+        "image_id": "ISIC_0027179"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0006061",
+        "image_id": "ISIC_0027179"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0006423",
+        "image_id": "ISIC_0028685"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0006423",
+        "image_id": "ISIC_0028685"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0006423",
+        "image_id": "ISIC_0028685"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0006423",
+        "image_id": "ISIC_0028685"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0006453",
+        "image_id": "ISIC_0030192"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0006453",
+        "image_id": "ISIC_0030192"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0006453",
+        "image_id": "ISIC_0030192"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0006453",
+        "image_id": "ISIC_0030192"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0006521",
+        "image_id": "ISIC_0031557"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0006521",
+        "image_id": "ISIC_0031557"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0006521",
+        "image_id": "ISIC_0031557"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0006522",
+        "image_id": "ISIC_0026369"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0006522",
+        "image_id": "ISIC_0026369"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0006522",
+        "image_id": "ISIC_0026369"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0006522",
+        "image_id": "ISIC_0026369"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0006833",
+        "image_id": "ISIC_0030512"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0006833",
+        "image_id": "ISIC_0030512"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0006833",
+        "image_id": "ISIC_0030512"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0006833",
+        "image_id": "ISIC_0030512"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0007032",
+        "image_id": "ISIC_0034202"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0007032",
+        "image_id": "ISIC_0034202"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0007032",
+        "image_id": "ISIC_0034202"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0007032",
+        "image_id": "ISIC_0034202"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0007180",
+        "image_id": "ISIC_0033272"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0007180",
+        "image_id": "ISIC_0033272"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0007180",
+        "image_id": "ISIC_0033272"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0007180",
+        "image_id": "ISIC_0033272"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0007343",
+        "image_id": "ISIC_0033831"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0007343",
+        "image_id": "ISIC_0033831"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0007343",
+        "image_id": "ISIC_0033831"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0007343",
+        "image_id": "ISIC_0033831"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0007420",
+        "image_id": "ISIC_0031890"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0007420",
+        "image_id": "ISIC_0031890"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0007420",
+        "image_id": "ISIC_0031890"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0007420",
+        "image_id": "ISIC_0031890"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0007617",
+        "image_id": "ISIC_0026950"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0007617",
+        "image_id": "ISIC_0026950"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0007617",
+        "image_id": "ISIC_0026950"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0007617",
+        "image_id": "ISIC_0026950"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002185",
+        "image_id": "ISIC_0030794"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002185",
+        "image_id": "ISIC_0030794"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002185",
+        "image_id": "ISIC_0030794"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002648",
+        "image_id": "ISIC_0027650"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002648",
+        "image_id": "ISIC_0027650"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002648",
+        "image_id": "ISIC_0027650"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005304",
+        "image_id": "ISIC_0026056"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005304",
+        "image_id": "ISIC_0026056"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005304",
+        "image_id": "ISIC_0026056"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005304",
+        "image_id": "ISIC_0026056"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005375",
+        "image_id": "ISIC_0028814"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005375",
+        "image_id": "ISIC_0028814"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005375",
+        "image_id": "ISIC_0028814"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005375",
+        "image_id": "ISIC_0028814"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000164",
+        "image_id": "ISIC_0029161"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000164",
+        "image_id": "ISIC_0029161"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000164",
+        "image_id": "ISIC_0029161"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000164",
+        "image_id": "ISIC_0029161"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000238",
+        "image_id": "ISIC_0024910"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000238",
+        "image_id": "ISIC_0024910"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000238",
+        "image_id": "ISIC_0024910"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000238",
+        "image_id": "ISIC_0024910"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003014",
+        "image_id": "ISIC_0031542"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003014",
+        "image_id": "ISIC_0031542"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003014",
+        "image_id": "ISIC_0031542"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003014",
+        "image_id": "ISIC_0031542"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003069",
+        "image_id": "ISIC_0027344"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003069",
+        "image_id": "ISIC_0027344"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003069",
+        "image_id": "ISIC_0027344"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003069",
+        "image_id": "ISIC_0027344"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005626",
+        "image_id": "ISIC_0031619"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005626",
+        "image_id": "ISIC_0031619"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005626",
+        "image_id": "ISIC_0031619"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005626",
+        "image_id": "ISIC_0031619"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002895",
+        "image_id": "ISIC_0029578"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002895",
+        "image_id": "ISIC_0029578"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002895",
+        "image_id": "ISIC_0029578"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002895",
+        "image_id": "ISIC_0029578"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000021",
+        "image_id": "ISIC_0026773"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000021",
+        "image_id": "ISIC_0026773"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000021",
+        "image_id": "ISIC_0026773"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000021",
+        "image_id": "ISIC_0026773"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000399",
+        "image_id": "ISIC_0027599"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000399",
+        "image_id": "ISIC_0027599"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000399",
+        "image_id": "ISIC_0027599"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000399",
+        "image_id": "ISIC_0027599"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000620",
+        "image_id": "ISIC_0027414"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000620",
+        "image_id": "ISIC_0027414"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000620",
+        "image_id": "ISIC_0027414"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000620",
+        "image_id": "ISIC_0027414"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000739",
+        "image_id": "ISIC_0025561"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000739",
+        "image_id": "ISIC_0025561"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000739",
+        "image_id": "ISIC_0025561"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000739",
+        "image_id": "ISIC_0025561"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0000797",
+        "image_id": "ISIC_0026039"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0000797",
+        "image_id": "ISIC_0026039"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0000797",
+        "image_id": "ISIC_0026039"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0000797",
+        "image_id": "ISIC_0026039"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0001685",
+        "image_id": "ISIC_0027516"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0001685",
+        "image_id": "ISIC_0027516"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0001685",
+        "image_id": "ISIC_0027516"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0001685",
+        "image_id": "ISIC_0027516"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0001951",
+        "image_id": "ISIC_0030216"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0001951",
+        "image_id": "ISIC_0030216"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0001951",
+        "image_id": "ISIC_0030216"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0001951",
+        "image_id": "ISIC_0030216"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002233",
+        "image_id": "ISIC_0025774"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002233",
+        "image_id": "ISIC_0025774"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002233",
+        "image_id": "ISIC_0025774"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002233",
+        "image_id": "ISIC_0025774"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002325",
+        "image_id": "ISIC_0033835"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002325",
+        "image_id": "ISIC_0033835"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002325",
+        "image_id": "ISIC_0033835"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002325",
+        "image_id": "ISIC_0033835"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002330",
+        "image_id": "ISIC_0027430"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002330",
+        "image_id": "ISIC_0027430"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002330",
+        "image_id": "ISIC_0027430"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002330",
+        "image_id": "ISIC_0027430"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002344",
+        "image_id": "ISIC_0026778"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002344",
+        "image_id": "ISIC_0026778"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002344",
+        "image_id": "ISIC_0026778"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002344",
+        "image_id": "ISIC_0026778"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002383",
+        "image_id": "ISIC_0032488"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002383",
+        "image_id": "ISIC_0032488"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002383",
+        "image_id": "ISIC_0032488"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002383",
+        "image_id": "ISIC_0032488"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002541",
+        "image_id": "ISIC_0028098"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002541",
+        "image_id": "ISIC_0028098"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002541",
+        "image_id": "ISIC_0028098"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002541",
+        "image_id": "ISIC_0028098"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002803",
+        "image_id": "ISIC_0028110"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002803",
+        "image_id": "ISIC_0028110"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002803",
+        "image_id": "ISIC_0028110"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002803",
+        "image_id": "ISIC_0028110"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0002899",
+        "image_id": "ISIC_0026601"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0002899",
+        "image_id": "ISIC_0026601"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002899",
+        "image_id": "ISIC_0026601"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0002899",
+        "image_id": "ISIC_0026601"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003236",
+        "image_id": "ISIC_0033053"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003236",
+        "image_id": "ISIC_0033053"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003236",
+        "image_id": "ISIC_0033053"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003236",
+        "image_id": "ISIC_0033053"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003500",
+        "image_id": "ISIC_0025917"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003500",
+        "image_id": "ISIC_0025917"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003500",
+        "image_id": "ISIC_0025917"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003500",
+        "image_id": "ISIC_0025917"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003568",
+        "image_id": "ISIC_0030675"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003568",
+        "image_id": "ISIC_0030675"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003568",
+        "image_id": "ISIC_0030675"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003568",
+        "image_id": "ISIC_0030675"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0003824",
+        "image_id": "ISIC_0032971"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0003824",
+        "image_id": "ISIC_0032971"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0003824",
+        "image_id": "ISIC_0032971"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0003824",
+        "image_id": "ISIC_0032971"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004099",
+        "image_id": "ISIC_0034293"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004099",
+        "image_id": "ISIC_0034293"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004099",
+        "image_id": "ISIC_0034293"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004099",
+        "image_id": "ISIC_0034293"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004449",
+        "image_id": "ISIC_0032332"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004449",
+        "image_id": "ISIC_0032332"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004449",
+        "image_id": "ISIC_0032332"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004449",
+        "image_id": "ISIC_0032332"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004572",
+        "image_id": "ISIC_0032868"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004572",
+        "image_id": "ISIC_0032868"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004572",
+        "image_id": "ISIC_0032868"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004572",
+        "image_id": "ISIC_0032868"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004601",
+        "image_id": "ISIC_0028443"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004601",
+        "image_id": "ISIC_0028443"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004601",
+        "image_id": "ISIC_0028443"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004601",
+        "image_id": "ISIC_0028443"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004775",
+        "image_id": "ISIC_0027293"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004775",
+        "image_id": "ISIC_0027293"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004775",
+        "image_id": "ISIC_0027293"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004775",
+        "image_id": "ISIC_0027293"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0004858",
+        "image_id": "ISIC_0032239"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0004858",
+        "image_id": "ISIC_0032239"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0004858",
+        "image_id": "ISIC_0032239"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0004858",
+        "image_id": "ISIC_0032239"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005031",
+        "image_id": "ISIC_0025109"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005031",
+        "image_id": "ISIC_0025109"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005031",
+        "image_id": "ISIC_0025109"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005031",
+        "image_id": "ISIC_0025109"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005295",
+        "image_id": "ISIC_0024690"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005295",
+        "image_id": "ISIC_0024690"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005295",
+        "image_id": "ISIC_0024690"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005295",
+        "image_id": "ISIC_0024690"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005515",
+        "image_id": "ISIC_0031020"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005515",
+        "image_id": "ISIC_0031020"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005515",
+        "image_id": "ISIC_0031020"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005515",
+        "image_id": "ISIC_0031020"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005887",
+        "image_id": "ISIC_0033340"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005887",
+        "image_id": "ISIC_0033340"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005887",
+        "image_id": "ISIC_0033340"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005887",
+        "image_id": "ISIC_0033340"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005969",
+        "image_id": "ISIC_0028257"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005969",
+        "image_id": "ISIC_0028257"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005969",
+        "image_id": "ISIC_0028257"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005969",
+        "image_id": "ISIC_0028257"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0006068",
+        "image_id": "ISIC_0024591"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0006068",
+        "image_id": "ISIC_0024591"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0006068",
+        "image_id": "ISIC_0024591"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0006068",
+        "image_id": "ISIC_0024591"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0006456",
+        "image_id": "ISIC_0032305"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0006456",
+        "image_id": "ISIC_0032305"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0006456",
+        "image_id": "ISIC_0032305"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0006456",
+        "image_id": "ISIC_0032305"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0006585",
+        "image_id": "ISIC_0024455"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0006585",
+        "image_id": "ISIC_0024455"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0006585",
+        "image_id": "ISIC_0024455"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0006585",
+        "image_id": "ISIC_0024455"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0006756",
+        "image_id": "ISIC_0026037"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0006756",
+        "image_id": "ISIC_0026037"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0006756",
+        "image_id": "ISIC_0026037"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0006756",
+        "image_id": "ISIC_0026037"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0006781",
+        "image_id": "ISIC_0025765"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0006781",
+        "image_id": "ISIC_0025765"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0006781",
+        "image_id": "ISIC_0025765"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0006781",
+        "image_id": "ISIC_0025765"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0006814",
+        "image_id": "ISIC_0032264"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0006814",
+        "image_id": "ISIC_0032264"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0006814",
+        "image_id": "ISIC_0032264"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0006814",
+        "image_id": "ISIC_0032264"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0007156",
+        "image_id": "ISIC_0025893"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0007156",
+        "image_id": "ISIC_0025893"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0007156",
+        "image_id": "ISIC_0025893"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0007156",
+        "image_id": "ISIC_0025893"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0007423",
+        "image_id": "ISIC_0025582"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0007423",
+        "image_id": "ISIC_0025582"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0007423",
+        "image_id": "ISIC_0025582"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0007423",
+        "image_id": "ISIC_0025582"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0007610",
+        "image_id": "ISIC_0030855"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0007610",
+        "image_id": "ISIC_0030855"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0007610",
+        "image_id": "ISIC_0030855"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0007610",
+        "image_id": "ISIC_0030855"
+      },
+      {
+        "role": "diagnostic_abcd",
+        "condition": "s2",
+        "lesion_id": "HAM_0005878",
+        "image_id": "ISIC_0033450"
+      },
+      {
+        "role": "diagnostic_menzies",
+        "condition": "s2",
+        "lesion_id": "HAM_0005878",
+        "image_id": "ISIC_0033450"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0005878",
+        "image_id": "ISIC_0033450"
+      },
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0005878",
+        "image_id": "ISIC_0033450"
+      }
+    ],
+    "missing": [
+      {
+        "role": "summary",
+        "condition": "s2",
+        "lesion_id": "HAM_0006521",
+        "image_id": "ISIC_0031557"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002185",
+        "image_id": "ISIC_0030794"
+      },
+      {
+        "role": "diagnostic_spcl",
+        "condition": "s2",
+        "lesion_id": "HAM_0002648",
+        "image_id": "ISIC_0027650"
+      }
+    ]
+  }
+}
