@@ -1,0 +1,79 @@
+{
+  "gerado_em": "2026-12-29",
+  "enquadramento": "triagem (melanoma+indeterminado -> encaminhar; nao_melanoma -> nao_encaminhar)",
+  "composicao_amostra_principal": {
+    "n_total": 3000,
+    "n_melanoma": 247,
+    "n_nao_melanoma": 2753,
+    "n_dx_categorias": 7,
+    "amostra_complementar_300": {
+      "n_total": 300,
+      "nota": "nao reanalisada sob o enquadramento de triagem nesta entrega"
+    }
+  },
+  "cobertura_operacional_por_sistema_pct": {
+    "gemini_direto_s0": 100.0,
+    "gemini_multi_s0": 100.0,
+    "gemini_multi_s1": 99.93,
+    "gemini_multi_s2": 99.80,
+    "gpt_direto_s0": 99.77,
+    "gpt_multi_s0": 98.43,
+    "gpt_multi_s1": 98.50,
+    "gpt_multi_s2": 98.50,
+    "cnn_s0_original": 100.0
+  },
+  "k_operacional_vs_binario_contraste_principal": {
+    "gemini_multi_s2": {"k_binario_antigo": 1976, "k_operacional_novo": 2994, "delta_absoluto": 1018, "delta_percentual": 51.5},
+    "gpt_multi_s2": {"k_binario_antigo": 740, "k_operacional_novo": 2955, "delta_absoluto": 2215, "delta_percentual": 299.3}
+  },
+  "contraste_principal_triagem": {
+    "metodo": "bootstrap NumPy PCG64, seed 42, 5000 replicas, estratificado por dx, selecao top-k da CNN recalculada por replica",
+    "gemini_multi_s2_vs_cnn": {
+      "k_operacional": 2994,
+      "f1_vlm": 0.2408, "ic95_vlm": [0.2235, 0.2582],
+      "f1_cnn": 0.3889, "ic95_cnn": [0.3460, 0.4317],
+      "diferenca_vlm_menos_cnn": -0.1481, "ic95_diferenca": [-0.1891, -0.1066],
+      "limite_inferior_unilateral_95": -0.1834,
+      "superioridade_vlm_sustentada": false,
+      "sensibilidade_vlm": 0.7409, "especificidade_vlm": 0.6032,
+      "sensibilidade_cnn": 0.5122, "especificidade_cnn": 0.8996
+    },
+    "gpt_multi_s2_vs_cnn": {
+      "k_operacional": 2955,
+      "f1_vlm": 0.1752, "ic95_vlm": [0.1692, 0.1808],
+      "f1_cnn": 0.3949, "ic95_cnn": [0.3512, 0.4374],
+      "diferenca_vlm_menos_cnn": -0.2197, "ic95_diferenca": [-0.2617, -0.1764],
+      "limite_inferior_unilateral_95": -0.2554,
+      "superioridade_vlm_sustentada": false,
+      "sensibilidade_vlm": 0.9506, "especificidade_vlm": 0.2024,
+      "sensibilidade_cnn": 0.5145, "especificidade_cnn": 0.9031
+    }
+  },
+  "h2_multiagente_vs_direto": {
+    "gemini": {"diferenca_f1_triagem": 0.0888, "ic95": [0.0755, 0.1021], "limite_inferior_unilateral_95": 0.0778},
+    "gpt": {"diferenca_f1_triagem": 0.0138, "ic95": [0.0033, 0.0243], "limite_inferior_unilateral_95": 0.0051}
+  },
+  "h3_contorno_vs_s0": {
+    "gemini_s1_menos_s0": {"diferenca_f1_triagem": -0.0096, "ic95": [-0.0229, 0.0042]},
+    "gemini_s2_menos_s0": {"diferenca_f1_triagem": -0.0129, "ic95": [-0.0266, 0.0002]},
+    "gpt_s1_menos_s0": {"diferenca_f1_triagem": -0.0158, "ic95": [-0.0247, -0.0073]},
+    "gpt_s2_menos_s0": {"diferenca_f1_triagem": -0.0135, "ic95": [-0.0214, -0.0058]}
+  },
+  "roc_auc": {
+    "auc_global_cnn": 0.7939,
+    "n_elegiveis": 3000,
+    "limiar_historico": 0.08107660710811615,
+    "gemini_multi_s2": {"fpr_vlm": 0.3968, "sensibilidade_vlm": 0.7409, "sensibilidade_retrospectiva_cnn": 0.8057},
+    "gpt_multi_s2": {"fpr_vlm": 0.7976, "sensibilidade_vlm": 0.9506, "sensibilidade_retrospectiva_cnn": 0.9712}
+  },
+  "disponibilidade_cor_pareceres_abcd": {
+    "gemini_s0_pct": 100.0, "gemini_s1_pct": 100.0, "gemini_s2_pct": 99.7,
+    "gpt_s0_pct": 99.33, "gpt_s1_pct": 98.67, "gpt_s2_pct": 98.83
+  },
+  "c25_repetibilidade": {
+    "status": "preparacao concluida; zero execucoes novas; nenhuma metrica de concordancia disponivel",
+    "n_melanoma": 50, "n_nao_melanoma": 50,
+    "assentos_hamilton": {"akiec": 2, "bcc": 2, "bkl": 5, "df": 1, "nv": 39, "vasc": 1}
+  },
+  "c19_status": "em espera, nao tocado"
+}

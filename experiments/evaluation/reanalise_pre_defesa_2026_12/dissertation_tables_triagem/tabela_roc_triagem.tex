@@ -1,0 +1,14 @@
+% Gerado por scripts/export_dissertation_tables_triagem.py -- exportacao pura, sem recalculo.
+\begin{table}[ht]
+\centering
+\caption{ROC/AUC da CNN e ponto de triagem dos VLMs (dom\'inio operacional compat\'ivel)}
+\begin{tabular}{lrrrr}
+\toprule
+VLM & $N$ dom\'inio & FPR VLM & Sensib. VLM & Sensib. CNN (mesmo FPR aprox.) \\
+\midrule
+Gemini multiagente S2 & 2994 & 39,68\% & 74,09\% & 80,57\% \\
+GPT multiagente S2 & 2955 & 79,76\% & 95,06\% & 97,12\% \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}\footnotesize AUC global da CNN (3000/3000 escores eleg\'iveis): 0,79. Ponto do VLM = (1$-$especificidade, sensibilidade) em seu pr\'oprio dom\'inio operacional; ponto da CNN \'e retrospectivo (maior sensibilidade com FPR $\le$ FPR do VLM), n\~ao um limiar validado independentemente.\end{flushleft}
+\end{table}

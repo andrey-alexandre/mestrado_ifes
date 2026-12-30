@@ -147,6 +147,38 @@ nas três condições).
 não-melanoma: akiec=2, bcc=2, bkl=5, df=1, nv=39, vasc=1 (soma=50,
 conferido). Nenhuma chamada de API foi feita.
 
+## 0.4 Entrega para o chat D (2026-12-29)
+
+Produzida por `scripts/export_dissertation_tables_triagem.py` (exportação
+pura, sem recalcular nada — lê os CSV/JSON já reais da seção 0.3), em
+`experiments/evaluation/reanalise_pre_defesa_2026_12/`:
+
+- **`mapa_substituicao_D.md`** — as 8 linhas pedidas (tabela/resultado
+  anterior; arquivo novo; população/condição/denominadores; estimativas
+  e IC com método; mudança de interpretação; indisponibilidades e
+  motivo), incluindo a verificação explícita de que os indeterminados
+  alteram o alvo de seleção da CNN (k binário→operacional: Gemini
+  1.976→2.994; GPT 740→2.955).
+- **`dissertation_tables_triagem/`** — `distribuicao_triagem_3000.tex`
+  (substitui as linhas de cobertura binária de `distribuicao_3000.tex`),
+  `tabela_contraste_principal_triagem.tex`, `tabela_h2_h3_triagem.tex`,
+  `tabela_roc_triagem.tex`, cada um com um `.csv` irmão — estilo LaTeX
+  (booktabs/longtable, vírgula decimal) igual ao já usado pelo projeto
+  em `complemento_revisores/` e `final_quantitative_analysis_v2_wilson/
+  dissertation_paired_tables/`, para D copiar/adaptar sem transcrever
+  números.
+- **`numeros_resumo_conclusao.json` / `.md`** — composição da amostra,
+  cobertura operacional por sistema, desempenho de triagem com IC,
+  diferenças de H2/H3, AUC, disponibilidade de cor e status de C25/C19,
+  em formato estruturado (JSON) e prosa de apoio (Markdown) para
+  resumo.tex/abstract.tex/conclusao.tex.
+
+Resultados indisponíveis reportados ao chat D (não resolvidos
+silenciosamente): análise descritiva da amostra de 300 sob triagem;
+diferença de cobertura OPERACIONAL com IC bootstrap (equivalente à
+antiga `tabela_cobertura_acertos.tex`); métricas de repetibilidade C25
+(zero execuções feitas).
+
 ## 1. Inventário e reconciliação (Etapa 1)
 
 Fonte oficial confirmada e usada por todo o código novo (nunca um

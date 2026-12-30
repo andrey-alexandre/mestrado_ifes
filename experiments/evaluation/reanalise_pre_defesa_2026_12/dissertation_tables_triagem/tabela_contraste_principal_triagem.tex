@@ -1,0 +1,16 @@
+% Gerado por scripts/export_dissertation_tables_triagem.py -- exportacao pura, sem recalculo.
+\begin{table}[ht]
+\centering
+\caption{Compara\c{c}\~ao principal de triagem: cobertura operacional equivalente, VLM multiagente S2 vs. CNN S0 seletiva}
+\begin{tabular}{lrrrr}
+\toprule
+Sistema & $k$ operacional & F1 triagem [IC95\%] & Sensibilidade & Especificidade \\
+\midrule
+Gemini multiagente S2 & 2994 & 0,24 [0,22; 0,26] & 74,09\% & 60,32\% \\
+CNN S0 seletiva (mesma cobertura de Gemini multiagente S2) & 2994 & 0,39 [0,35; 0,43] & 51,22\% & 89,96\% \\
+GPT multiagente S2 & 2955 & 0,18 [0,17; 0,18] & 95,06\% & 20,24\% \\
+CNN S0 seletiva (mesma cobertura de GPT multiagente S2) & 2955 & 0,39 [0,35; 0,44] & 51,45\% & 90,31\% \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}\footnotesize $k$ = cobertura OPERACIONAL do VLM (positivo+negativo+indeterminado); a CNN seleciona exatamente $k$ ocorr\^encias de maior confian\c{c}a (dist\^ancia logit ao limiar original). C\'elulas de triagem (encaminhar/n\~ao encaminhar), n\~ao confirma\c{c}\~ao diagn\'ostica. Bootstrap NumPy PCG64, semente 42, 5000 r\'eplicas, estratificado por dx.\end{flushleft}
+\end{table}
