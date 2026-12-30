@@ -147,6 +147,34 @@ nas três condições).
 não-melanoma: akiec=2, bcc=2, bkl=5, df=1, nv=39, vasc=1 (soma=50,
 conferido). Nenhuma chamada de API foi feita.
 
+## 0.5 Tentativa real de execução do C25 (2026-12-29) — bloqueio de dados, zero custo
+
+Mediante autorização explícita, tentei executar a primeira das três
+rodadas do C25 nesta máquina (Windows). Dois achados concretos:
+
+1. **O executor oficial (`run_full_scale_vlm_matrix.py --scope
+   local_s2_subset`) está hard-codado para exigir exatamente 300
+   lesões** — não aceita o manifesto de 100 lesões do C25. Escrevi um
+   script NOVO e separado, `scripts/run_c25_repeatability_execution.py`,
+   que reusa as mesmas funções de baixo nível (prompts, temperatura,
+   schema, formato de log) sem tocar no executor oficial — decisão
+   confirmada com você antes de escrever código.
+2. **As imagens S2 não existem nesta máquina.** `--mode plan` (sem
+   custo) confirmou 100 lesões/400 chamadas planejadas corretamente; a
+   tentativa de `--mode execute` falhou imediatamente — **antes de
+   qualquer chamada real à API, zero custo incorrido** — porque
+   `experiments/multiagent/s0_s1_s2_images/s2/` só existe no Mac
+   (caminhos absolutos `/Users/andrey.basilio/...` no manifesto
+   S0/S1/S2); aqui só há a pasta `examples/` com 5 imagens
+   ilustrativas.
+
+**Decisão combinada**: rodar `scripts/run_c25_repeatability_execution.py`
+no Mac (já commitado nesta branch), não aqui. A credencial
+`GOOGLE_API_KEY` usada nesta tentativa foi colada diretamente na
+conversa (não via terminal) — **recomendo fortemente revogar/girar essa
+chave no Google AI Studio/Cloud Console**, já que ficou exposta no
+histórico desta sessão.
+
 ## 0.4 Entrega para o chat D (2026-12-29)
 
 Produzida por `scripts/export_dissertation_tables_triagem.py` (exportação

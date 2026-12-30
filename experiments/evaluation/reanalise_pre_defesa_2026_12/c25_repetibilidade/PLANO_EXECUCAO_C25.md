@@ -8,9 +8,9 @@ Este diretório é gerado por `scripts/run_reanalise_pre_defesa_c25_prep.py`
 ## 1. Arquivos desta pasta
 
 - `c25_manifesto_100_lesoes.csv` — as 100 lesões sorteadas (50 melanoma +
-  50 não-melanoma via Hamilton), colunas compatíveis com
-  `--subset-manifest` do executor já existente
-  (`scripts/run_full_scale_vlm_matrix.py`).
+  50 não-melanoma via Hamilton); lido diretamente por
+  `scripts/run_c25_repeatability_execution.py` (caminho fixo no
+  script, não precisa ser passado por argumento).
 - `c25_universo_elegivel_com_probabilidades.csv` — TODAS as lesões
   elegíveis (manifesto principal, S2 disponível), com probabilidade de
   inclusão, para ponderação por estrato se necessário (protocolo seção
@@ -20,28 +20,45 @@ Este diretório é gerado por `scripts/run_reanalise_pre_defesa_c25_prep.py`
 - `c25_orcamento_aproximado.json` — proxies de latência/tamanho de texto
   a partir do histórico; **sem token/custo real** (ver seção 3).
 
-## 2. Comandos propostos (reusar o executor existente, NÃO reimplementar)
+## 2. Comandos (script dedicado — NÃO usar `run_full_scale_vlm_matrix.py`)
 
-`scripts/run_full_scale_vlm_matrix.py` já suporta `--scope
-local_s2_subset`, que restringe a execução a **só multiagente S2** (nunca
-S0/S1/direto) para um `--subset-manifest` arbitrário -- exatamente o
-desenho aprovado em C25. Rodar 3 vezes, cada uma em um `--output-dir`
-NOVO e distinto (nunca reaproveitar pareceres entre execuções -- a
-resumption do executor só olha o log dentro do próprio `--output-dir`):
+**Correção (2026-12-29): `scripts/run_full_scale_vlm_matrix.py --scope
+local_s2_subset` está hard-codado para exigir exatamente 300 lesões**
+(`LOCAL_300_SUBSET_N`, checado em duas linhas) — não aceita o manifesto
+de 100 lesões do C25. Em vez de alterar esse executor compartilhado
+(usado pelas execuções históricas reais), foi escrito um script NOVO e
+separado, `scripts/run_c25_repeatability_execution.py`, que reusa as
+MESMAS funções de baixo nível (`build_full_scale_planned_calls`,
+`check_reuse`, `run_multiagent_role_call`,
+`run_summary_role_call_official_decision_contract`, mesmos prompts/
+temperatura/schema) sem tocar no executor oficial. Rodar 3 vezes, cada
+uma em um `--output-dir` NOVO e distinto (o script só lê o log dentro
+do próprio `--output-dir` — nunca reaproveita pareceres de outra
+execução):
 
 ```
-python scripts/run_full_scale_vlm_matrix.py --mode plan --scope local_s2_subset --model-tag gemini-3.1-flash-lite --subset-manifest experiments/evaluation/reanalise_pre_defesa_2026_12/c25_repetibilidade/c25_manifesto_100_lesoes.csv --output-dir experiments/evaluation/reanalise_pre_defesa_2026_12/c25_repetibilidade/execucao_1
+python scripts/run_c25_repeatability_execution.py --mode plan --output-dir experiments/evaluation/reanalise_pre_defesa_2026_12/c25_repetibilidade/execucao_1
 
-# conferir o plano impresso (n_lesions_in_manifest == 100, pareamento CNN/manifesto ok)
-# só então:
-python scripts/run_full_scale_vlm_matrix.py --mode execute --scope local_s2_subset --model-tag gemini-3.1-flash-lite --subset-manifest experiments/evaluation/reanalise_pre_defesa_2026_12/c25_repetibilidade/c25_manifesto_100_lesoes.csv --output-dir experiments/evaluation/reanalise_pre_defesa_2026_12/c25_repetibilidade/execucao_1
+# conferir o plano impresso (n_lesions_in_manifest == 100, planejado == 400)
+# só então, com GOOGLE_API_KEY definido no ambiente:
+python scripts/run_c25_repeatability_execution.py --mode execute --output-dir experiments/evaluation/reanalise_pre_defesa_2026_12/c25_repetibilidade/execucao_1
 ```
 
-Repetir trocando `execucao_1` por `execucao_2` e `execucao_3` -- mesmo
-manifesto, mesmo model-tag, output-dir diferente. Não rodar as três em
-paralelo sem confirmar antes que isso não introduz nenhuma forma de
-cache/reaproveitamento entre diretórios (o código não foi auditado nesta
-entrega quanto a isso -- confirmar lendo o script antes de paralelizar).
+Repetir trocando `execucao_1` por `execucao_2` e `execucao_3` — mesmo
+manifesto (fixo no script), mesmo model-tag padrão
+(`gemini-3.1-flash-lite`), `--output-dir` diferente a cada execução.
+Interrupção (Ctrl+C) é segura — reinvocar o MESMO comando retoma sem
+repetir tentativas já registradas.
+
+**Bloqueio real confirmado em 2026-12-29 (tentativa real nesta
+máquina, zero chamadas feitas — falhou antes de qualquer chamada de
+API)**: as imagens S2 (`experiments/multiagent/s0_s1_s2_images/s2/*.png`)
+**não existem neste Windows** — o manifesto S0/S1/S2 guarda caminhos
+absolutos do Mac (`/Users/andrey.basilio/Projetos/master/mestrado_ifes/...`);
+localmente só existe `experiments/multiagent/s0_s1_s2_images/examples/`
+(5 imagens ilustrativas). **Rodar este script no Mac**, onde as imagens
+reais existem — o script já está commitado em `feature/inspection`, é
+só puxar o branch e rodar os três comandos acima lá.
 
 **Bloqueio para o planejamento, não decidido aqui:** confirmar se
 `--model-tag gemini-3.1-flash-lite` aponta hoje para a MESMA revisão de
